@@ -29,7 +29,7 @@
   };
 
   # every run's health, as a textfile node exporter serves. phoebe pages on it
-  # through each server's hosts/<host>/norn-<n>/phoebe.nix
+  # through each server's hosts/<host>/norn/phoebe.nix
   services.phoebe.textfileDirectories = lib.mkIf config.services.norn.enable [
     config.services.norn.metrics.directory
   ];
