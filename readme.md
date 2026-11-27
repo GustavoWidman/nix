@@ -300,7 +300,7 @@ updates and deletes as well. norn runs on every switch and every 15 minutes
 after. on a server, `sudo norn report` prints the plan by hand and
 `sudo norn status` says how the last run went. norn tells nobody itself:
 [phoebe](#phoebe) pages once a server's runs have stayed troubled, or
-stopped, for half an hour (`hosts/<host>/norn-<n>/phoebe.nix`).
+stopped, for half an hour (`hosts/<host>/norn/phoebe.nix`).
 
 ## phoebe
 
@@ -318,7 +318,8 @@ never from another machine's configuration:
   gets one.
 - **services** come from `hosts/<host>/<service>/phoebe.nix`, a plain
   attribute set next to the service's module. the directory names the
-  service, which has to be unique across the fleet:
+  service, and phoebe tells services apart by their machine and their name,
+  so norn and derp keep one folder name on both oracles:
 
   ```nix
   # hosts/oracle-2/copyparty/phoebe.nix
