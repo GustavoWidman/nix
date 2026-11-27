@@ -5,7 +5,6 @@ let
     concatMap
     filterAttrs
     fleet
-    foldl'
     mapAttrs
     pathExists
     readDir
@@ -23,7 +22,8 @@ let
       }
     );
 
-  # hosts/<host>/<service>/phoebe.nix, as { name = service; value = entry; }
+  # hosts/<host>/<service>/phoebe.nix, as the registry's entry of that
+  # service: the folder names it and the host is its machine
   declared =
     host:
     readDir ../hosts/${host}
@@ -31,12 +31,14 @@ let
       service: type: type == "directory" && pathExists ../hosts/${host}/${service}/phoebe.nix
     )
     |> attrNames
-    |> map (service: {
-      name = service;
-      value = import ../hosts/${host}/${service}/phoebe.nix // {
+    |> map (
+      service:
+      import ../hosts/${host}/${service}/phoebe.nix
+      // {
+        name = service;
         machine = host;
-      };
-    });
+      }
+    );
 in
 {
   # phoebe's registry of the fleet, `services.phoebe.fleet`. it is read from
@@ -47,15 +49,8 @@ in
 
     nodes = machines |> filterAttrs (name: _: self.servesCoeusWeb fleet.${name}) |> attrNames;
 
-    services =
-      attrNames machines
-      |> concatMap declared
-      |> foldl' (
-        services: service:
-        if services ? ${service.name} then
-          throw "phoebe: hosts/${services.${service.name}.machine}/${service.name} and hosts/${service.value.machine}/${service.name} both declare ${service.name}; service names are fleet-wide"
-        else
-          services // { ${service.name} = service.value; }
-      ) { };
+    # a service is its machine and its name, so two hosts may each hold a
+    # folder of one name, and one host can't hold two
+    services = attrNames machines |> concatMap declared;
   };
 }
