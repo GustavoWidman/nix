@@ -33,8 +33,11 @@ in
       ];
     };
     "_dmarc.r3dlust.com".txt = [ "v=DMARC1; p=none; rua=mailto:rua@dmarc.brevo.com" ];
+    # the public half of /var/dkim/r3dlust.com.mail.key, the key rspamd signs
+    # with (selector `mail`, rsa 2048, made on first start); a new key there
+    # needs its /var/dkim/r3dlust.com.mail.txt copied here.
     "mail._domainkey.r3dlust.com".txt = [
-      "k=rsa;p=MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQDeMVIzrCa3T14JsNY0IRv5/2V1/v2itlviLQBwXsa7shBD6TrBkswsFUToPyMRWC9tbR/5ey0nRBH0ZVxp+lsmTxid2Y2z+FApQ6ra2VsXfbJP3HE6wAO0YTVEJt1TmeczhEd2Jiz/fcabIISgXEdSpTYJhb0ct0VJRxcg4c8c7wIDAQAB"
+      "v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA0RoIHEKmwqj+dmrznZDKqPnMwgnv4s2hrQay0aj/ZudEpPCYYEtAjoe1ILKys/hYZvTHI1YI2lXVo2jHZQhZZM/UDi1ypX6erGTje92XJZyh/eDw2QAms0zekV/qdGEXw9t4uXzHEDLtd+Q2hqsVj2R/ghLnYG7kG9CajK8rL83c/K4wHUKelv+QzzrNQiIqenqWUU1iMrM/LOUE5qt5RnOCl1QO8mRE2ukZ0mhkXAIW9YXKpHlbHlr3zhYA3cJy+50bUeRdzTEWiJtbGRe4Xzin6wL6LRcNazdBM18BQoSEZEgHPFxAt0gG/BtE7VxG4p5y9XMW/MUpdY8ToqKExQIDAQAB"
     ];
   };
 
