@@ -91,6 +91,9 @@ in
             AddKeysToAgent = "no";
             UserKnownHostsFile = "~/.ssh/known_hosts";
             HashKnownHosts = false;
+            # never trust an rsa host key, even one known_hosts holds: whoever
+            # factors it could answer as that host
+            HostKeyAlgorithms = "-ssh-rsa*,rsa-sha2-*";
 
             ControlMaster = "auto";
             ControlPath = "${controlPath}/%r@%n:%p";
