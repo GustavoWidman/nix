@@ -20,6 +20,8 @@ in
 
     settings = {
       PasswordAuthentication = false;
+      # whoever factors an authorized rsa key could log in with it
+      PubkeyAcceptedAlgorithms = "-ssh-rsa*,rsa-sha2-*";
     };
   };
 }

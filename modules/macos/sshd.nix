@@ -3,6 +3,11 @@
 # trusts it. nix-darwin writes these HostKey lines whether or not remote
 # login is on.
 {
+  # whoever factors an authorized rsa key could log in with it
+  services.openssh.extraConfig = ''
+    PubkeyAcceptedAlgorithms -ssh-rsa*,rsa-sha2-*
+  '';
+
   services.openssh.hostKeys = [
     {
       type = "ecdsa";
