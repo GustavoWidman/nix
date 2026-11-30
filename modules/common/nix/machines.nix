@@ -32,7 +32,12 @@ let
           "nixos-test"
         ];
       in
-      "ssh-ng://build@${name} ${systems} ${key} 20 1 ${features} - -"
+      # the tailnet name, not the bare one: root's ssh config includes the
+      # same host aliases as every other user's, and those point some bare
+      # names (oracle-1, oracle-2) at public addresses no known_hosts file
+      # lists. no alias matches the tailnet name, so ssh goes over the tailnet
+      # and checks the host key programs.ssh.knownHosts gives below.
+      "ssh-ng://build@${name}.tail4a3ea.ts.net ${systems} ${key} 20 1 ${features} - -"
     );
 in
 {
