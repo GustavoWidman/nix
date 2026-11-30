@@ -40,10 +40,13 @@ nh os switch .
 nh darwin switch .
 ```
 
-every machine also lists the others as remote builders (`ssh-ng://build@<host>`
-for the platforms in their `build-architectures`) and knows their ssh host keys
-from `hosts/<name>/host.pub`. the nixos machines take those builds; the macs
-have no `build` user yet, so nix skips them.
+every machine also lists the nixos servers and dev-servers (lab, oracle-1 and
+oracle-2, picked by `lib.isBuilder`) as remote builders for their architecture,
+as `ssh-ng://build@<host>.tail4a3ea.ts.net`, and knows their ssh host keys from
+`hosts/<name>/host.pub`. the builders go by their tailnet names because root
+shares everyone's ssh aliases, and those send `oracle-1` and `oracle-2` to
+public addresses no known_hosts file lists. the macs and desktop-nixos take no
+builds and have no `build` user.
 
 ## coeus
 
