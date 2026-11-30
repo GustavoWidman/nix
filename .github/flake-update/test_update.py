@@ -198,9 +198,14 @@ class Render(unittest.TestCase):
         self.assertEqual(len(lines), 2 + len(self.bumps))
 
     def body(
-        self, cand=TRIGGER_MOVED, evals=(), fleet=u.NotBuilt("Not built on a dry run."), by_hand=False
+        self,
+        cand=TRIGGER_MOVED,
+        evals=(),
+        fleet=u.NotBuilt("Not built on a dry run."),
+        by_hand=False,
+        states=(),
     ) -> str:
-        return u.render_body(cand, CONFIG, by_hand, evals, fleet)
+        return u.render_body(cand, CONFIG, by_hand, evals, fleet, states)
 
     def test_body_tables_what_changed(self):
         body = self.body()
@@ -286,6 +291,32 @@ class Render(unittest.TestCase):
         self.assertIn("<summary>oracle-1: the end of its log</summary>", body)
         self.assertIn("killed", body)
         self.assertNotIn("could not build", body)
+
+    def test_state_phrases(self):
+        main = u.StateVersions("26.11", (("r3dlust", "26.11"), ("root", "26.11")))
+        self.assertEqual(u.state_phrases(main, main), [])
+        moved = u.StateVersions("27.05", (("r3dlust", "27.05"), ("root", "27.05")))
+        self.assertEqual(
+            u.state_phrases(main, moved), ["system 26.11 to 27.05", "home-manager 26.11 to 27.05"]
+        )
+        one = u.StateVersions("26.11", (("r3dlust", "27.05"), ("root", "26.11")))
+        self.assertEqual(u.state_phrases(main, one), ["r3dlust's home-manager 26.11 to 27.05"])
+        self.assertEqual(u.state_phrases(u.StateVersions(6, ()), u.StateVersions(7, ())), ["system 6 to 7"])
+
+    def test_body_names_hosts_whose_state_versions_move(self):
+        main = u.StateVersions("26.11", (("r3dlust", "26.11"),))
+        moved = u.StateVersions("27.05", (("r3dlust", "26.11"),))
+        states = (u.StateMove("lab", main, moved, False), u.StateMove("oracle-2", main, moved, True))
+        body = self.body(states=states)
+        self.assertIn("State versions move on 2 hosts:", body)
+        self.assertIn("| `lab` | system 26.11 to 27.05 | stays the same |", body)
+        self.assertIn("| `oracle-2` | system 26.11 to 27.05 | changes |", body)
+        self.assertIn("A system that changes reads its state version somewhere", body)
+        self.assertLess(body.index("State versions move"), body.index("## Verification"))
+
+    def test_body_skips_state_versions_that_stay(self):
+        body = self.body()
+        self.assertNotIn("State versions", body)
 
     def test_refresh_comment_says_what_moved_and_where_main_went(self):
         plan = u.Refresh(

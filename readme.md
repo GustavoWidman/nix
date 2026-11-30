@@ -150,6 +150,14 @@ win. the bot only touches the url when it appears in flake.nix exactly once.
 an input that fails to update keeps main's pin and is listed as stuck, with
 its error, instead of stopping the rest.
 
+a bump can move a host's state version along with its input. the pull request
+lists every host whose state versions differ from main's, and says whether
+the host's system changes with them: the bot evaluates the host again with
+main's state versions forced and compares the two derivations. a system that
+stays the same reads none of them; one that changes takes the new release's
+defaults for data it already has, which the release notes' state version
+entries describe.
+
 every push of the branch gets checked twice. the runner evaluates all six
 hosts and names any nixpkgs package that refuses to evaluate (broken,
 insecure, unsupported, removed), and coeus builds the commit on every machine

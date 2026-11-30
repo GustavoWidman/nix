@@ -669,6 +669,38 @@ def decide(
     return Refresh(pr, candidate, since=diff(config, pr.lock, candidate.lock), rebased=rebased)
 
 
+@dataclass(frozen=True)
+class StateVersions:
+    """a host's system state version, a string on nixos and a number on a mac,
+    and each home-manager profile's, by user"""
+
+    system: str | int
+    homes: tuple[tuple[str, str], ...]
+
+
+@dataclass(frozen=True)
+class StateMove:
+    host: str
+    old: StateVersions
+    new: StateVersions
+    # whether the host's system derivation differs from the one main's state
+    # versions give it; None when that could not be evaluated
+    changes: bool | None
+
+
+def state_phrases(old: StateVersions, new: StateVersions) -> list[str]:
+    phrases = [f"system {old.system} to {new.system}"] * (old.system != new.system)
+    olds, news = dict(old.homes), dict(new.homes)
+    shared = sorted(olds.keys() & news.keys())
+    moved = {user: (olds[user], news[user]) for user in shared if olds[user] != news[user]}
+    if len(moved) == len(news) and len(set(moved.values())) == 1:
+        before, after = next(iter(moved.values()))
+        phrases.append(f"home-manager {before} to {after}")
+    else:
+        phrases += [f"{user}'s home-manager {before} to {after}" for user, (before, after) in moved.items()]
+    return phrases
+
+
 # --- render ------------------------------------------------------------------
 
 
@@ -818,12 +850,29 @@ def render_verification(evals: tuple[HostEval, ...], fleet: Fleet) -> list[str]:
     return parts
 
 
+def render_states(states: tuple[StateMove, ...]) -> list[str]:
+    hosts = "1 host" if len(states) == 1 else f"{len(states)} hosts"
+    parts = [f"State versions move on {hosts}:\n", "| host | moves | its system |\n| --- | --- | --- |"]
+    verdict = {False: "stays the same", True: "changes", None: "not checked"}
+    for move in states:
+        phrases = "; ".join(state_phrases(move.old, move.new))
+        parts.append(f"| {code(move.host)} | {phrases} | {verdict[move.changes]} |")
+    parts.append("")
+    if any(move.changes for move in states):
+        parts.append(
+            "A system that changes reads its state version somewhere: it takes the new release's defaults "
+            "for data it already has, which the release notes' state version entries describe.\n"
+        )
+    return parts
+
+
 def render_body(
     candidate: Candidate,
     config: Config,
     by_hand: bool,
     evals: tuple[HostEval, ...],
     fleet: Fleet,
+    states: tuple[StateMove, ...] = (),
 ) -> str:
     parts = [MARKER, "## Why\n", why(candidate, by_hand) + "\n", "## What changed\n"]
     if candidate.bumps:
@@ -849,6 +898,9 @@ def render_body(
     manual = sorted(set(root_inputs(candidate.lock)) - set(config.tracked))
     if manual:
         parts.append(f"Manual, so never touched here: {names(code(name) for name in manual)}.\n")
+
+    if states:
+        parts += render_states(states)
 
     parts.append("## Verification\n")
     parts += render_verification(evals, fleet)
@@ -1089,10 +1141,14 @@ def nixpkgs_source(lock: dict) -> Nixpkgs | None:
     return Nixpkgs(pin.rev, proc.stdout.strip())
 
 
+def machine_metadata() -> dict:
+    return json.loads(out(*NIX, "eval", "--json", ".#machineMetadata"))
+
+
 def eval_hosts(lock: dict) -> tuple[HostEval, ...]:
     """every host's toplevel drvPath, from the tree as it is now"""
     nixpkgs = nixpkgs_source(lock)
-    hosts = json.loads(out(*NIX, "eval", "--json", ".#machineMetadata"))
+    hosts = machine_metadata()
     results = []
     for host, metadata in sorted(hosts.items()):
         proc = run([*NIX_EVAL, "--raw", f".#{host}.system.build.toplevel.drvPath"], check=False)
@@ -1106,6 +1162,60 @@ def eval_hosts(lock: dict) -> tuple[HostEval, ...]:
             )
         log(f"eval {host}: {eval_cell(results[-1])}")
     return tuple(results)
+
+
+STATE_VERSIONS = (
+    "config: { system = config.system.stateVersion; "
+    "homes = builtins.mapAttrs (_: user: user.home.stateVersion) (config.home-manager.users or { }); }"
+)
+
+
+def state_versions() -> dict[str, StateVersions]:
+    """every host's state versions, from the tree as it is now; a host that
+    does not evaluate is left out"""
+    found = {}
+    for host in sorted(machine_metadata()):
+        proc = run([*NIX_EVAL, "--json", f".#{host}", "--apply", STATE_VERSIONS], check=False)
+        if proc.returncode == 0:
+            versions = json.loads(proc.stdout)
+            found[host] = StateVersions(versions["system"], tuple(sorted(versions["homes"].items())))
+    return found
+
+
+def state_changes(host: str, kind: str, held: StateVersions) -> bool | None:
+    """whether the host's toplevel drvPath differs once its state versions are
+    forced to `held`; None when either side fails to evaluate. both sides come
+    from one getFlake, which gives the flake its own revision, so a module
+    that reads the revision cannot tell them apart"""
+    homes = "".join(
+        f" home-manager.users.{json.dumps(user)}.home.stateVersion = lib.mkForce {json.dumps(version)};"
+        for user, version in held.homes
+    )
+    expr = (
+        "let flake = builtins.getFlake (toString ./.); lib = flake.inputs.nixpkgs.lib; "
+        f"system = flake.{kind}Configurations.{json.dumps(host)}; "
+        "held = system.extendModules { modules = [ { "
+        f"system.stateVersion = lib.mkForce {json.dumps(held.system)};{homes} }} ]; }}; "
+        "in held.config.system.build.toplevel.drvPath != system.config.system.build.toplevel.drvPath"
+    )
+    proc = run([*NIX_EVAL, "--impure", "--json", "--expr", expr], check=False)
+    return json.loads(proc.stdout) if proc.returncode == 0 else None
+
+
+def state_moves(before: dict[str, StateVersions], evals: tuple[HostEval, ...]) -> tuple[StateMove, ...]:
+    """the hosts whose state versions differ from main's, and whether each
+    one's system changes with them: with main's state versions forced, a host
+    whose system reads none of them gives the same derivation"""
+    after, hosts = state_versions(), machine_metadata()
+    moves = []
+    for result in evals:
+        old, new = before.get(result.host), after.get(result.host)
+        if old is None or new is None or not state_phrases(old, new):
+            continue
+        changes = state_changes(result.host, hosts[result.host]["class"], old) if result.drv else None
+        moves.append(StateMove(result.host, old, new, changes))
+        log(f"state versions {result.host}: {'; '.join(state_phrases(old, new))}")
+    return tuple(moves)
 
 
 # builds without activating; a large --max-failures keeps one failing machine
@@ -1187,6 +1297,8 @@ def apply(ctx: Context, plan: Plan, candidate: Candidate) -> None:
 
     pr = plan.pr if isinstance(plan, (Refresh, Recheck)) else None
     by_hand = isinstance(plan, Open) and plan.by_hand
+    # main's, read before the branch replaces the tree
+    before = state_versions()
 
     if isinstance(plan, Recheck):
         # checks what a person pushed, as it is
@@ -1215,9 +1327,10 @@ def apply(ctx: Context, plan: Plan, candidate: Candidate) -> None:
     # first what the runner alone can tell, so a run that dies in the fleet
     # build still leaves the pull request with its evaluation
     evals = eval_hosts(candidate.lock)
+    states = state_moves(before, evals)
     title = commit_subject(candidate.bumps)
     pending = NotBuilt("Skipped for this run." if ctx.no_fleet else "Building on every machine that answers.")
-    body = render_body(candidate, ctx.config, by_hand, evals, pending)
+    body = render_body(candidate, ctx.config, by_hand, evals, pending, states)
     if pr:
         number = pr.number
         gh_pr(ctx.repo, "edit", str(number), "--title", title, "--body-file", "-", stdin=body)
@@ -1243,7 +1356,7 @@ def apply(ctx: Context, plan: Plan, candidate: Candidate) -> None:
     if not ctx.no_fleet:
         set_status(ctx, head, BUILD_STATUS, "pending", pending.note)
         fleet = build_fleet(head)
-        body = render_body(candidate, ctx.config, by_hand, evals, fleet)
+        body = render_body(candidate, ctx.config, by_hand, evals, fleet, states)
         gh_pr(ctx.repo, "edit", str(number), "--body-file", "-", stdin=body)
         set_status(
             ctx,
@@ -1264,9 +1377,11 @@ def apply(ctx: Context, plan: Plan, candidate: Candidate) -> None:
 
 def dry_run(ctx: Context, plan: Plan, candidate: Candidate) -> None:
     """everything but the writes: the hosts evaluate on this tree with the candidate's lock"""
+    before = state_versions()
     try:
         ctx.write(candidate)
         evals = eval_hosts(candidate.lock)
+        states = state_moves(before, evals)
     finally:
         ctx.restore()
     fleet = NotBuilt("Not built on a dry run.")
@@ -1274,7 +1389,7 @@ def dry_run(ctx: Context, plan: Plan, candidate: Candidate) -> None:
     print(f"plan: {describe_plan(plan)}\n")
     print(f"commit message:\n\n{textwrap.indent(commit_message(candidate.bumps), '    ')}")
     print(f"commit changes: {names(ctx.files(candidate)) if candidate.bumps else 'nothing'}\n")
-    print(f"pull request body:\n\n{render_body(candidate, ctx.config, by_hand, evals, fleet)}")
+    print(f"pull request body:\n\n{render_body(candidate, ctx.config, by_hand, evals, fleet, states)}")
     write_summary(render_summary(plan, candidate, evals, fleet))
 
 
