@@ -67,6 +67,12 @@ in
           type = types.nullOr types.str;
           default = null;
         };
+        # the alerts phoebe never fires for this machine, by name, such as
+        # DiskAlmostFull. phoebe refuses a name it has no alert for
+        options.phoebe.mute = mkOption {
+          type = types.listOf types.str;
+          default = [ ];
+        };
       };
     };
 
