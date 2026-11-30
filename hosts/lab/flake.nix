@@ -6,7 +6,6 @@
     architecture = "x86_64-linux";
     admin = true;
     address = "100.122.90.22";
-    build-architectures = [ "x86_64-linux" ];
     # its disk runs close to full, so phoebe's disk alerts stay off
     phoebe.mute = [
       "DiskAlmostFull"

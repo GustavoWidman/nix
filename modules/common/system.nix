@@ -44,7 +44,8 @@ in
           ];
           default = pkgs.stdenv.hostPlatform.system;
         };
-        options.build-architectures = mkOption {
+        # systems the machine builds for besides its own `architecture`
+        options.extra-platforms = mkOption {
           type = lib.types.listOf (
             lib.types.enum [
               "aarch64-linux"
@@ -53,7 +54,7 @@ in
               "x86_64-darwin"
             ]
           );
-          default = [ pkgs.stdenv.hostPlatform.system ];
+          default = [ ];
         };
         # an admin's host key opens every secret, so it can rekey them and
         # bootstrap new machines; keys.nix reads it as the `admins` group

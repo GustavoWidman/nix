@@ -156,10 +156,6 @@ let
       system,
       body,
     }:
-    let
-      # desktops are not always on, so no machine builds on them
-      buildArchitectures = if type == "desktop" then "[ ]" else ''[ "${system}" ]'';
-    in
     ''
       {
         metadata = {
@@ -167,8 +163,7 @@ let
           class = "${class}";
           type = "${type}";
           architecture = "${system}";
-      ${if admin then "    admin = true;\n" else ""}    build-architectures = ${buildArchitectures};
-        };
+      ${if admin then "    admin = true;\n" else ""}    };
 
         module =
           { ${concatStringsSep ", " body.args}, ... }:
