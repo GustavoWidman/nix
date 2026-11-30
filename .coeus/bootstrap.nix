@@ -131,9 +131,6 @@ let
   # the fleet's zone, for a machine that reports none
   defaultTimeZone = "America/Sao_Paulo";
 
-  # the newest nix-darwin state version the fleet's macs run
-  darwinStateVersion = 6;
-
   # `text` without its final newline, each line after `prefix`
   indent =
     prefix: text:
@@ -181,7 +178,6 @@ let
       timeZone = checked "time zone" "[A-Za-z0-9_+-]+(/[A-Za-z0-9_+-]+)*" (
         if facts.timeZone or null == null then defaultTimeZone else facts.timeZone
       );
-      stateVersion = checked "state version" "[0-9]+\\.[0-9]+" facts.stateVersion;
     in
     {
       args = [ "config" ];
@@ -190,7 +186,6 @@ let
         users.users.r3dlust.authorizedKey = config.secrets.ssh-main-${name}.path;
 
         time.timeZone = "${timeZone}";
-        system.stateVersion = "${stateVersion}";
       '';
     };
 
@@ -215,8 +210,6 @@ let
         home-manager.users.${user} = { };
 
         tailscale.enable = true;
-
-        system.stateVersion = ${toString darwinStateVersion};
       '';
     };
 

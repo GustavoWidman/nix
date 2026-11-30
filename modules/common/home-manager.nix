@@ -6,12 +6,17 @@
     backupFileExtension = "bak";
 
     sharedModules = [
-      {
-        home.stateVersion = lib.mkDefault "26.11";
+      (
+        { config, ... }:
+        {
+          # every profile takes the newest state version home-manager knows,
+          # so it moves whenever a home-manager bump adds one
+          home.stateVersion = lib.mkDefault config.home.version.release;
 
-        manual.json.enable = false;
-        manual.manpages.enable = false;
-      }
+          manual.json.enable = false;
+          manual.manpages.enable = false;
+        }
+      )
     ];
   };
 

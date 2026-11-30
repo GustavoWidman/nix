@@ -21,8 +21,6 @@
       };
       home-manager.users.r3dlust = { };
 
-      system.stateVersion = 7;
-
       environment.systemPackages = [ pkgs.libheif ];
 
       # reaches lab's home network from anywhere
