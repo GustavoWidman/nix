@@ -131,6 +131,15 @@ tracks into two lists:
 
 every root input is in one of the two, so nothing is bumped by hand anymore.
 
+state versions move with their inputs too. nixos hosts take the release
+nixpkgs declares (`modules/linux/state-version.nix`), macs the newest state
+version nix-darwin knows (`modules/macos/state-version.nix`), and
+home-manager profiles the release home-manager declares
+(`modules/common/home-manager.nix`), so a bump that crosses a release hands
+every host the new release's defaults, for the data it already has as well. a
+host whose data has to migrate first sets its own `system.stateVersion` until
+it has, and `coeus bootstrap` writes none into a new host.
+
 an input pinned to a release tag, like taproot, would never move on its own,
 since a tag never moves. a third list, **releases**, names those, and for
 each one the bot rewrites the tag in flake.nix's url before it relocks it,
