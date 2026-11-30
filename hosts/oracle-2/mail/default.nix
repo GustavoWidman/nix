@@ -34,7 +34,7 @@ in
         "brevo-code:5ba0154555d819372c9dfa33dfae7ba6"
       ];
     };
-    "_dmarc.r3dlust.com".txt = [ "v=DMARC1; p=none; rua=mailto:rua@dmarc.brevo.com" ];
+    "_dmarc.r3dlust.com".txt = [ "v=DMARC1; p=quarantine; rua=mailto:rua@dmarc.brevo.com" ];
     # brevo, the relayhost below, rewrites the mail it relays and signs it
     # again with these two keys, which it hosts and rotates. receivers verify
     # brevo's signature; the rewrite breaks rspamd's.
