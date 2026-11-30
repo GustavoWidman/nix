@@ -19,6 +19,7 @@ let
         os = machine.class;
         alwaysOn = machine.type != "desktop";
         inherit (machine) address;
+        mute = machine.phoebe.mute or [ ];
       }
     );
 
