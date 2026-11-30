@@ -38,7 +38,6 @@
     show-trace = true;
     trusted-users = [
       "root"
-      "@build"
       "@wheel"
       "@admin"
     ];

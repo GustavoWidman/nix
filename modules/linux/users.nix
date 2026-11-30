@@ -27,16 +27,5 @@
         "docker"
       ];
     };
-
-    build = {
-      hashedPasswordFile = config.secrets.password.path;
-      authorizedKey = config.secrets.ssh-misc-build.path;
-      home = "/var/lib/build";
-      isNormalUser = true;
-      extraGroups = [ "build" ];
-    };
   };
-
-  # flake.nix lists @build in trusted-users, so the group has to exist
-  users.groups.build = { };
 }
