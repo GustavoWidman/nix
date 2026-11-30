@@ -28,7 +28,9 @@ in
         }
       ];
       txt = [
-        "v=spf1 include:rp.oracleemaildelivery.com ~all"
+        # brevo sends with its own bounce address, so no mail of ours is checked
+        # against this: whatever claims a r3dlust.com envelope sender is forged
+        "v=spf1 -all"
         "brevo-code:5ba0154555d819372c9dfa33dfae7ba6"
       ];
     };
