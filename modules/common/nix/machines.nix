@@ -10,20 +10,17 @@ let
     concatStringsSep
     attrsToList
     filter
-    length
+    isBuilder
     mapAttrs
     ;
 
   machinesList =
     self.machineMetadata
     |> attrsToList
-    |> filter (
-      { name, value }: (name != config.networking.hostName) && (length value.build-architectures > 0)
-    )
+    |> filter ({ name, value }: name != config.networking.hostName && isBuilder value)
     |> map (
       { name, value }:
       let
-        systems = concatStringsSep "," value.build-architectures;
         key = config.secrets.ssh-misc-build.path;
         features = concatStringsSep "," [
           "benchmark"
@@ -37,7 +34,7 @@ let
       # names (oracle-1, oracle-2) at public addresses no known_hosts file
       # lists. no alias matches the tailnet name, so ssh goes over the tailnet
       # and checks the host key programs.ssh.knownHosts gives below.
-      "ssh-ng://build@${name}.tail4a3ea.ts.net ${systems} ${key} 20 1 ${features} - -"
+      "ssh-ng://build@${name}.tail4a3ea.ts.net ${value.architecture} ${key} 20 1 ${features} - -"
     );
 in
 {
