@@ -23,7 +23,5 @@
         authorizedKey = config.secrets.ssh-main-altar.path;
       };
       home-manager.users.r3dlust = { };
-
-      system.stateVersion = 7;
     };
 }

@@ -25,7 +25,6 @@
       };
 
       time.timeZone = "America/Sao_Paulo";
-      system.stateVersion = "26.11";
 
       # lab builds only for its own architecture; unset, nix would add
       # i686-linux and the x86_64 microarchitecture levels
