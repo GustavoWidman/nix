@@ -33,6 +33,11 @@ in
       ];
     };
     "_dmarc.r3dlust.com".txt = [ "v=DMARC1; p=none; rua=mailto:rua@dmarc.brevo.com" ];
+    # brevo, the relayhost below, rewrites the mail it relays and signs it
+    # again with these two keys, which it hosts and rotates. receivers verify
+    # brevo's signature; the rewrite breaks rspamd's.
+    "brevo1._domainkey.r3dlust.com".cname.target = "b1.r3dlust-com.dkim.brevo.com";
+    "brevo2._domainkey.r3dlust.com".cname.target = "b2.r3dlust-com.dkim.brevo.com";
     # the public half of /var/dkim/r3dlust.com.mail.key, the key rspamd signs
     # with (selector `mail`, rsa 2048, made on first start); a new key there
     # needs its /var/dkim/r3dlust.com.mail.txt copied here.
