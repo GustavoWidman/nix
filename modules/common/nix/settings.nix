@@ -14,7 +14,6 @@ let
     filterAttrs
     mapAttrs
     optionalAttrs
-    remove
     mkForce
     mkAfter
     mkMerge
@@ -28,7 +27,7 @@ let
   flakes = removeAttrs inputs [ "self" ] |> filterAttrs (const <| isType "flake");
   registry = flakes // { default = inputs.nixpkgs; } |> mapAttrs (_: flake: { inherit flake; });
 
-  extra-platforms = remove config.metadata.architecture config.metadata.build-architectures;
+  inherit (config.metadata) extra-platforms;
   # extra-platforms = [ ] turns off nix's default platforms (i686-linux,
   # x86_64-v*), so it is set only when the machine builds for more
   settings =
