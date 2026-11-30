@@ -454,10 +454,16 @@ def classify(stderr: str, nixpkgs: Nixpkgs | None) -> EvalError:
 
 
 def eval_warnings(stderr: str) -> tuple[str, ...]:
+    """each evaluation warning in full. nix indents a warning's later lines
+    under its first, so a warning runs until the next line that starts at the
+    margin: another warning, a build, an error"""
     prefix = "evaluation warning: "
-    found = (
-        line[len(prefix) :].strip() for line in ANSI.sub("", stderr).splitlines() if line.startswith(prefix)
-    )
+    lines = ANSI.sub("", stderr).splitlines()
+    found = []
+    for index, line in enumerate(lines):
+        if line.startswith(prefix):
+            rest = takewhile(lambda later: not later or later[0].isspace(), lines[index + 1 :])
+            found.append((line[len(prefix) :] + "\n" + textwrap.dedent("\n".join(rest))).strip())
     return tuple(dict.fromkeys(found))
 
 
@@ -746,6 +752,16 @@ def build_description(fleet: Fleet) -> str:
             return ", ".join(parts)
 
 
+def warning_item(warning: str) -> str:
+    """a list item with the warning's first line; its later lines go in a block
+    under it, as nix printed them"""
+    first, _, rest = warning.partition("\n")
+    rest = rest.strip("\n")
+    if not rest:
+        return f"- warning: {first}"
+    return f"- warning: {first}\n\n" + textwrap.indent(fenced(rest, 30, head=True), "  ")
+
+
 def render_verification(evals: tuple[HostEval, ...], fleet: Fleet) -> list[str]:
     parts = [f"### Evaluation\n\n{eval_description(evals)} on the runner.\n"]
     parts.append("| host | arch | eval |\n| --- | --- | --- |")
@@ -771,7 +787,7 @@ def render_verification(evals: tuple[HostEval, ...], fleet: Fleet) -> list[str]:
         parts.append("<details><summary>errors and warnings</summary>\n")
         for result in noisy:
             parts.append(f"**{code(result.host)}**\n")
-            parts += [f"- warning: {warning}" for warning in result.warnings]
+            parts += [warning_item(warning) for warning in result.warnings]
             if result.error:
                 parts.append("\n" + fenced(result.trace, 30))
             parts.append("")
