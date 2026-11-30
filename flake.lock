@@ -1229,11 +1229,11 @@
         "treefmt-nix": "treefmt-nix_4"
       },
       "locked": {
-        "lastModified": 1795508181,
-        "narHash": "sha256-0UK2zbMuIonFykmzegOa4nrWwpJ+NrrJQcXP7JzWHO4=",
+        "lastModified": 1795873532,
+        "narHash": "sha256-0/gjUWM1Gcg4BxH9QRYmyyIIfDlW/7wo+lmfj7b8uy8=",
         "owner": "Mic92",
         "repo": "niks3",
-        "rev": "dfb8db087ca0a5b488f18ed1a0652442876173e2",
+        "rev": "2b85f71f62f606aba80548f7849a8720a98c96ef",
         "type": "github"
       },
       "original": {
