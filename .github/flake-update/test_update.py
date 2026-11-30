@@ -246,6 +246,22 @@ class Render(unittest.TestCase):
             body,
         )
 
+    def test_body_shows_warnings_in_full(self):
+        warnings = (
+            u.eval_warnings(text("eval-release-mismatch.err"))[0],
+            "'_86Box' has been renamed to '_86box'",
+        )
+        evals = (u.HostEval("oracle-2", "aarch64-linux", "/nix/store/x.drv", None, warnings),)
+        body = self.body(evals=evals)
+        self.assertIn("| `oracle-2` | aarch64-linux | ✅, 2 warnings |", body)
+        self.assertIn(
+            "- warning: You are using\n\n  ````text\n    NixOS Mailserver version 26.11 and\n", body
+        )
+        self.assertIn(
+            "\n    mailserver.assertions.nixpkgsRelease = false;\n\n  to your configuration.\n  ````\n", body
+        )
+        self.assertIn("- warning: '_86Box' has been renamed to '_86box'\n", body)
+
     def test_body_shows_the_fleet_build(self):
         table, machines = u.parse_coeus_summary(text("coeus-summary.md"))
         built = u.Built(False, table, machines, (("oracle-1", "building thoth\nerror: thoth failed"),))
@@ -345,6 +361,27 @@ class Classify(unittest.TestCase):
             u.eval_warnings(text("eval-warning.err")), ("'_86Box' has been renamed to '_86box'",)
         )
         self.assertEqual(u.eval_warnings(text("eval-broken.err")), ())
+
+    def test_warnings_keep_their_later_lines(self):
+        warnings = u.eval_warnings(text("eval-release-mismatch.err"))
+        self.assertEqual(len(warnings), 3)
+        self.assertEqual(
+            warnings[0].splitlines()[:4],
+            ["You are using", "", "  NixOS Mailserver version 26.11 and", "  Nixpkgs version 27.05."],
+        )
+        self.assertTrue(warnings[1].startswith("r3dlust profile: You are using\n"))
+        self.assertTrue(all(warning.endswith("\nto your configuration.") for warning in warnings))
+
+    def test_a_warning_ends_at_the_margin(self):
+        stderr = (
+            "evaluation warning: first\n"
+            "\n"
+            "                      second\n"
+            "building '/nix/store/x.drv'...\n"
+            "warning: file 'nar/x.nar.zst' does not exist in binary cache 'https://cache.r3dlust.com'\n"
+            "evaluation warning: alone\n"
+        )
+        self.assertEqual(u.eval_warnings(stderr), ("first\n\nsecond", "alone"))
 
 
 class Coeus(unittest.TestCase):
