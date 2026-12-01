@@ -5,6 +5,10 @@
   ...
 }:
 {
+  # the host key exists before agenix decrypts with it. launchd runs this job
+  # at boot and whenever a switch changes it
+  launchd.daemons.activate-agenix.script = lib.mkBefore (lib.getExe config.age.hostKey.create);
+
   # agenix keeps its secrets on a RAM disk with a fixed size of 512 MB, all of
   # which stays resident for as long as the disk is mounted. The secrets take
   # a few hundred kilobytes, so 16 MB leaves plenty of room.
