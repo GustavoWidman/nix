@@ -245,10 +245,19 @@ writing 20 lines of nix, and letting coeus bully the target into shape. in pract
 
 ## secrets
 
-secrets are handled by `agenix`, and nobody writes keys or rules by hand: each
-machine's ssh host key sits in `hosts/<name>/host.pub`, and `keys.nix` builds
-the recipient groups (`admins`, `linux`, `darwin`, `desktop`, `dev`, `server`,
-`all`) from host metadata. a machine with `admin = true;` opens every secret.
+secrets are handled by `agenix`, and nobody writes keys or rules by hand. every
+machine opens its secrets with its own age host key, `/etc/age/host_key`: a
+hybrid post-quantum ML-KEM-768 + X25519 key (`age-keygen -pq`), which the
+machine makes itself on its first activation without one (`age.hostKey` in
+`modules/common/agenix.nix`). this repository is public, so anyone can keep
+every `.age` file in it until a quantum computer can break X25519, and the ssh
+host keys age used to encrypt to are exactly that kind of key. the machine's
+recipient sits in `hosts/<name>/age.pub`, next to its ssh host key in
+`host.pub`, and `keys.nix` builds the recipient groups (`admins`, `linux`,
+`darwin`, `desktop`, `dev`, `server`, `all`) from host metadata. a machine with
+`admin = true;` opens every secret. age refuses to encrypt one file to both a
+post-quantum and a classic recipient, so a stray ssh key in a rule fails loudly
+instead of quietly opening the file to a quantum computer.
 
 who opens a secret depends on where it lives, and `recipients` in
 `.coeus/bootstrap.nix` spells it out: `hosts/<name>/` is that machine plus the
@@ -260,7 +269,8 @@ an exception: `modules/common/coeus/push/` also goes to `keys.ci`, the deploy
 workflow's own key in `.github/ci.pub`, which is in no group and opens nothing
 else. `secrets.nix` is
 just that function applied to every `.age` file on disk, so `agenix -e` works
-as usual. a brand new secret needs its file before its rule:
+as usual, run as root with `-i /etc/age/host_key` on an admin (`secrets edit`
+in nushell does that). a brand new secret needs its file before its rule:
 
 ```bash
 touch hosts/lab/new.age && agenix -e hosts/lab/new.age < plaintext
@@ -284,8 +294,9 @@ it asks what the machine is for (server, dev server or desktop) and whether
 it should be an admin, then does the whole dance:
 
 1. writes `hosts/my-new-host/`: a `flake.nix` with its metadata and module, the
-   machine's `host.pub`, and on nixos its `hardware.nix` and a `boot.nix`
-   keeping the boot loader it was installed with.
+   machine's `host.pub` and `age.pub`, and on nixos its `hardware.nix` and a
+   `boot.nix` keeping the boot loader it was installed with. a machine without
+   an age host key gets one first, written to `/etc/age/host_key` as root.
 2. creates its secrets: the main user's login key under
    `modules/common/ssh/main/`, and on nixos the root/r3dlust password, which
    it asks for.
