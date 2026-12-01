@@ -110,7 +110,7 @@ in
         }
         {
           scopes = [ "write" ];
-          pins = [ "heimdall-*" "coeus-*" "norn-*" "phoebe-*" "upstreamer-*" ];
+          pins = [ "heimdall-*" "coeus-*" "norn-*" "phoebe-*" "upstreamer-*" "mnemosyne-*" ];
           boundClaims = {
             repository_owner = [ "GustavoWidman" ];
             event_name = [ "push" ];
