@@ -51,6 +51,9 @@
 
   system.defaults.CustomSystemPreferences."com.apple.dock".workspaces-auto-swoosh = false; # Read `AppleSpacesSwitchOnActivate`.
 
+  # Holds the Dock at its configured size, so the divider cannot be dragged.
+  system.defaults.CustomUserPreferences."com.apple.dock".size-immutable = true;
+
   system.defaults.CustomSystemPreferences."com.apple.CoreBrightness" = {
     "Keyboard Dim Time" = 60;
     KeyboardBacklight.KeyboardBacklightIdleDimTime = 60;
