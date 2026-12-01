@@ -1911,11 +1911,11 @@
         "nixpkgs": "nixpkgs_10"
       },
       "locked": {
-        "lastModified": 1795713174,
-        "narHash": "sha256-Jw7Rj6351FH+q25drB4/yKD9XSE/X2GtdQFDKQXLM9g=",
+        "lastModified": 1796132447,
+        "narHash": "sha256-Wp9bh0xrYcipsvUYHtxL/Gh68x6qfVYhXzAo/GLk/BE=",
         "owner": "GustavoWidman",
         "repo": "norn",
-        "rev": "82ba1fd68d94559d9c2cd19f183a6ca1e1be9c54",
+        "rev": "41ff0c1d75f1bc37b37b98ddf06719804abceee8",
         "type": "github"
       },
       "original": {
