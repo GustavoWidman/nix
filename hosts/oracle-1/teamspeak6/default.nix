@@ -11,8 +11,13 @@ in
   virtualisation.podman.enable = true;
   virtualisation.oci-containers.backend = "podman";
   virtualisation.oci-containers.containers.teamspeak6 = {
-    # oracle-1 is aarch64; pin the matching arm64 manifest digest.
-    image = "docker.io/teamspeaksystems/teamspeak6-server:6.0.0-beta13.1@sha256:a89b53db7b4a213251a47b652b212d1314728ec8c498f5246cf7e7622587ed89";
+    # Every TeamSpeak 6 build carries a default license that expires on a
+    # fixed date. At that moment the server logs "licence expired, shutting
+    # down!" and exits 0, and an expired build refuses to start again.
+    # TeamSpeak publishes the next build weeks before the current one
+    # expires, so the container follows `latest` and pulls it on every start.
+    image = "docker.io/teamspeaksystems/teamspeak6-server:latest";
+    pull = "newer";
     autoStart = true;
     ports = [
       "${bindAddress}:${toString voicePort}:${toString voicePort}/udp"
@@ -27,9 +32,13 @@ in
   };
 
   systemd.tmpfiles.rules = [ "d ${dataDir} 0750 9987 9987 -" ];
-  systemd.services.podman-teamspeak6.preStart = lib.mkAfter ''
-    ${pkgs.coreutils}/bin/chown -R 9987:9987 ${dataDir}
-  '';
+  systemd.services.podman-teamspeak6 = {
+    preStart = lib.mkAfter ''
+      ${pkgs.coreutils}/bin/chown -R 9987:9987 ${dataDir}
+    '';
+    # the clean exit at license expiry restarts into the newer build
+    serviceConfig.Restart = lib.mkForce "always";
+  };
 
   networking.firewall.allowedUDPPorts = [ voicePort ];
   networking.firewall.allowedTCPPorts = [ fileTransferPort ];
