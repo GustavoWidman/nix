@@ -51,8 +51,6 @@ in
     );
   };
 
-  config.age.identityPaths = [
-    path
-    "/etc/ssh/ssh_host_ed25519_key"
-  ];
+  # every secret is encrypted to these keys, and to no ssh host key
+  config.age.identityPaths = [ path ];
 }

@@ -1,11 +1,17 @@
-# every machine's ssh host key and the groups secrets are shared with, read
-# from hosts/: a machine is a directory with a flake.nix, its key is the first
-# line of its host.pub, and its groups follow from its metadata.
+# every machine's age recipient and the groups secrets are shared with, and
+# every machine's ssh host key, read from hosts/: a machine is a directory
+# with a flake.nix, its recipient is the first line of its age.pub, its ssh
+# host key the first line of its host.pub, and its groups follow from its
+# metadata.
 #
-# `ci` is the deploy workflow's own key, in .github/ci.pub: not a machine, and
-# in no group, so it opens only the secrets `recipients` names it for. `ssh`
-# holds the same host keys again, by machine, and `ssh.admins`, the admins'
-# ones, for known_hosts and root's authorized keys.
+# a recipient is the public half of the machine's age host key,
+# /etc/age/host_key: a post-quantum ML-KEM-768 + X25519 key, so secrets
+# kept in this public repository stay closed to a quantum computer.
+#
+# `ci` is the deploy workflow's own recipient, in .github/ci.pub: not a
+# machine, and in no group, so it opens only the secrets `recipients` names
+# it for. `ssh` holds the ssh host keys, by machine, and `ssh.admins`, the
+# admins' ones.
 #
 # builtins only: agenix's CLI evaluates this through secrets.nix with plain
 # nix, and coeus through .coeus/bootstrap.nix, neither with nixpkgs.
@@ -37,7 +43,7 @@ let
     // {
       inherit name;
       admin = metadata.admin or false;
-      recipient = firstLine ./hosts/${name}/host.pub;
+      recipient = firstLine ./hosts/${name}/age.pub;
       hostKey = firstLine ./hosts/${name}/host.pub;
     };
 

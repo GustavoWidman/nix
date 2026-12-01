@@ -20,11 +20,11 @@ export def --env "edit" [
         false => "/root"
     }
 
-    sudo env $"HOME=($home)" $"EDITOR=($editor)" agenix -i /etc/ssh/ssh_host_ed25519_key -e $path
+    sudo env $"HOME=($home)" $"EDITOR=($editor)" agenix -i /etc/age/host_key -e $path
 }
 
 export def "cat" [path: path@existing-secrets] {
-    sudo age -d -i /etc/ssh/ssh_host_ed25519_key $path
+    sudo age -d -i /etc/age/host_key $path
 }
 
 export def "rekey" [] {
@@ -33,5 +33,5 @@ export def "rekey" [] {
         false => "/root"
     }
 
-    with-env { HOME: $home } { sudo agenix -r -i /etc/ssh/ssh_host_ed25519_key }
+    with-env { HOME: $home } { sudo agenix -r -i /etc/age/host_key }
 }

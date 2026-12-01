@@ -8,8 +8,9 @@
 # so it uses builtins only: no nixpkgs, no flake input. secrets.nix derives
 # agenix's rules from the same `recipients`, so coeus and agenix agree.
 #
-# a machine is its directory, hosts/<name>/: keys.nix finds its key in
-# host.pub and its groups in its metadata. enrolling one only adds files.
+# a machine is its directory, hosts/<name>/: keys.nix finds its age
+# recipient in age.pub, its ssh host key in host.pub and its groups in its
+# metadata. enrolling one only adds files.
 let
   inherit (builtins)
     concatStringsSep
@@ -47,10 +48,10 @@ let
 
   # ── who opens each secret ──────────────────────────────────────────────────
 
-  hostKey =
+  recipientOf =
     name:
     keys.${name}
-      or (throw "coeus bootstrap: hosts/${name} has no host key; write hosts/${name}/flake.nix and hosts/${name}/host.pub first");
+      or (throw "coeus bootstrap: hosts/${name} has no age recipient; write hosts/${name}/flake.nix and hosts/${name}/age.pub first");
 
   # a secret's audience follows from where it lives:
   #   hosts/<name>/**     that machine and the admins
@@ -72,7 +73,7 @@ let
     if !(endsWith ".age" path) then
       null
     else if head parts == "hosts" && length parts > 2 then
-      unique ([ (hostKey (elemAt parts 1)) ] ++ keys.admins)
+      unique ([ (recipientOf (elemAt parts 1)) ] ++ keys.admins)
     else if startsWith "modules/common/coeus/push/" path then
       keys.all ++ [ keys.ci ]
     else if startsWith "modules/common/" path then
@@ -272,6 +273,7 @@ let
     {
       name,
       hostKey,
+      recipient,
       facts,
       answers,
       ...
@@ -310,6 +312,7 @@ let
               };
         };
         "${dir}/host.pub" = checked "host key" "ssh-ed25519 [A-Za-z0-9+/=]+" hostKey + "\n";
+        "${dir}/age.pub" = checked "age recipient" "age1pq1[02-9ac-hj-np-z]+" recipient + "\n";
       }
       // (
         if darwin then
@@ -378,8 +381,10 @@ let
     };
 in
 {
-  version = 1;
-  identity = "/etc/ssh/ssh_host_ed25519_key";
+  version = 2;
+  # every machine's age host key (modules/common/agenix.nix); coeus writes
+  # a new machine's before it enrolls it
+  identity = "/etc/age/host_key";
 
   inherit questions enroll recipients;
 }
