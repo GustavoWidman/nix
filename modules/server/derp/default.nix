@@ -101,7 +101,9 @@ in
     };
 
     # the nixos module has no mesh options. derper runs as a dynamic user, so
-    # the key reaches it as a credential
+    # the key reaches it as a credential, read when it starts: a new key
+    # restarts it
+    systemd.services.tailscale-derper.restartTriggers = [ config.secrets.derp-mesh-key.file ];
     systemd.services.tailscale-derper.serviceConfig = {
       LoadCredential = [ "mesh-key:${config.secrets.derp-mesh-key.path}" ];
       ExecStart = mkForce (
