@@ -785,13 +785,12 @@ def build_description(fleet: Fleet) -> str:
 
 
 def warning_item(warning: str) -> str:
-    """a list item with the warning's first line; its later lines go in a block
-    under it, as nix printed them"""
-    first, _, rest = warning.partition("\n")
-    rest = rest.strip("\n")
-    if not rest:
-        return f"- warning: {first}"
-    return f"- warning: {first}\n\n" + textwrap.indent(fenced(rest, 30, head=True), "  ")
+    """a list item with the warning inline when it is one line. a longer one goes
+    whole in a block under the item, as nix printed it: its first line is often a
+    fragment that its indented later lines finish"""
+    if "\n" not in warning:
+        return f"- warning: {warning}"
+    return "- warning:\n\n" + textwrap.indent(fenced(warning, 30, head=True), "  ")
 
 
 def render_verification(evals: tuple[HostEval, ...], fleet: Fleet) -> list[str]:

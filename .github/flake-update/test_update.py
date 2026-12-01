@@ -260,7 +260,7 @@ class Render(unittest.TestCase):
         body = self.body(evals=evals)
         self.assertIn("| `oracle-2` | aarch64-linux | ✅, 2 warnings |", body)
         self.assertIn(
-            "- warning: You are using\n\n  ````text\n    NixOS Mailserver version 26.11 and\n", body
+            "- warning:\n\n  ````text\n  You are using\n\n    NixOS Mailserver version 26.11 and\n", body
         )
         self.assertIn(
             "\n    mailserver.assertions.nixpkgsRelease = false;\n\n  to your configuration.\n  ````\n", body
