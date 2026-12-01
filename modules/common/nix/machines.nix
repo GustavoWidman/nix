@@ -50,7 +50,7 @@ in
           name
           "${name}.tail4a3ea.ts.net"
         ];
-        publicKey = keys.${name};
+        publicKey = keys.ssh.${name};
       }
     );
 }

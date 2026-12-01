@@ -56,8 +56,9 @@ in
           );
           default = [ ];
         };
-        # an admin's host key opens every secret, so it can rekey them and
-        # bootstrap new machines; keys.nix reads it as the `admins` group
+        # an admin's age host key opens every secret, so it can rekey them
+        # and bootstrap new machines, and root on every nixos machine takes
+        # its ssh host key; keys.nix reads both as `admins` and `ssh.admins`
         options.admin = mkOption {
           type = types.bool;
           default = false;

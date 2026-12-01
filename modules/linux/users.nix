@@ -11,7 +11,7 @@
   users.users = {
     root = {
       hashedPasswordFile = config.secrets.password.path;
-      openssh.authorizedKeys.keys = keys.admins;
+      openssh.authorizedKeys.keys = keys.ssh.admins;
       shell = pkgs.nushell;
     };
 
