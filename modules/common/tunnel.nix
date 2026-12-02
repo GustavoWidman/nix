@@ -1,6 +1,7 @@
 {
   coeus,
   config,
+  isDarwin,
   lib,
   ...
 }:
@@ -56,4 +57,12 @@ in
       credentialsFile = config.secrets.coeus-tunnel.path;
     };
   };
+}
+# coeus web reads its session key once, when it starts. on nixos the key
+# reaches it as a credential, so a new key restarts it; launchd on a mac keeps
+# running it with the old key until it restarts
+// lib.optionalAttrs (!isDarwin) {
+  systemd.services.coeus-web.restartTriggers = lib.mkIf web.enable [
+    config.secrets.coeus-session-key.file
+  ];
 }
