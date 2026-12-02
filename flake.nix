@@ -124,6 +124,10 @@
     zed.url = "github:GustavoWidman/zed-autobuild/cached";
     portfolio.url = "github:GustavoWidman/portfolio";
     heimdall.url = "github:GustavoWidman/heimdall";
+    caissa = {
+      url = "github:GustavoWidman/caissa";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     upstreamer.url = "github:GustavoWidman/upstreamer";
     rocky-bot.url = "git+ssh://git@github.com/GustavoWidman/rocky-bot";
     niks3 = {
