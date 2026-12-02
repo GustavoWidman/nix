@@ -6,6 +6,7 @@
 # key and the list as phoebe-web; on a mac it reads every file as _phoebe.
 {
   config,
+  isDarwin,
   lib,
   phoebe,
   ...
@@ -72,4 +73,12 @@ in
       edit = "agenix -e modules/server/phoebe/subscriptions.age";
     };
   };
+}
+# the app reads its session key once, when it starts. on nixos the key
+# reaches it as a credential, so a new key restarts it; launchd on a mac keeps
+# running it with the old key until it restarts
+// lib.optionalAttrs (!isDarwin) {
+  systemd.services.phoebe-web.restartTriggers = lib.mkIf web.enable [
+    config.secrets.phoebe-session-key.file
+  ];
 }
