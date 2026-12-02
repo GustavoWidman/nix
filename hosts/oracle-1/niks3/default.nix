@@ -48,6 +48,15 @@ in
   # the package must not follow system.stateVersion to a newer major
   services.postgresql.package = pkgs.postgresql_17;
 
+  # niks3 reads its token and keys once, when it starts, from paths that never
+  # change: a new one restarts it
+  systemd.services.niks3.restartTriggers = map (name: config.secrets.${name}.file) [
+    "cache-token"
+    "niks3-signing-key"
+    "niks3-s3-access-key"
+    "niks3-s3-secret-key"
+  ];
+
   # niks3 fetches each OIDC issuer's configuration as it starts and exits if
   # that fails, so it waits for them to answer: a switch restarts it while the
   # network and the resolver restart too
@@ -70,7 +79,7 @@ in
     signKeyFiles = [ config.secrets.niks3-signing-key.path ];
 
     s3 = {
-      endpoint =  "http://lab:9000";
+      endpoint = "http://lab:9000";
       inherit bucket;
       publicUrl = "https://${s3Url}";
       bucketLookup = "path";
@@ -103,14 +112,23 @@ in
           pins = [ "zed-*" ];
           boundClaims = {
             repository = [ "GustavoWidman/zed-autobuild" ];
-            event_name = [ "schedule" "workflow_dispatch" ];
+            event_name = [
+              "schedule"
+              "workflow_dispatch"
+            ];
             ref = [ "refs/heads/master" ];
             workflow_ref = [ "GustavoWidman/zed-autobuild/.github/workflows/build.yml@refs/heads/master" ];
           };
         }
         {
           scopes = [ "write" ];
-          pins = [ "heimdall-*" "coeus-*" "norn-*" "phoebe-*" "upstreamer-*" ];
+          pins = [
+            "heimdall-*"
+            "coeus-*"
+            "norn-*"
+            "phoebe-*"
+            "upstreamer-*"
+          ];
           boundClaims = {
             repository_owner = [ "GustavoWidman" ];
             event_name = [ "push" ];
