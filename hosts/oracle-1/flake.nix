@@ -18,6 +18,13 @@
       # opens tcp 80 and 443 and udp 443 for its virtual hosts
       services.upstreamer.enable = true;
 
+      # the sites here sit behind cloudflare's proxy, so a request from cloudflare's ranges
+      # names its visitor in CF-Connecting-IP; logs and per-client limits see that visitor
+      services.upstreamer.trustedProxies = {
+        from = [ "cloudflare" ];
+        header = "CF-Connecting-IP";
+      };
+
       tailscale.exit-node = true;
 
       # a peer relay; oracle's 1:1 NAT keeps the public address off the VNIC, and
