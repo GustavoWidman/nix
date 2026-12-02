@@ -123,6 +123,7 @@ in
         {
           scopes = [ "write" ];
           pins = [
+            "caissa-*"
             "heimdall-*"
             "coeus-*"
             "norn-*"
