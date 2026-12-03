@@ -19,6 +19,7 @@
 # an input in neither list is left alone.
 
 triggers = [
+  "caissa",
   "coeus",
   "determinate",
   "heimdall",
