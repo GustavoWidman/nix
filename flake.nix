@@ -7,7 +7,9 @@
       "https://nix-community.cachix.org"
       "https://265866.cachix.org"
       "https://install.determinate.systems"
-      "https://cache.r3dlust.com"
+      # Behind every public cache; also the priority it advertises, which a
+      # machine otherwise keeps cached for a week after it changes.
+      "https://cache.r3dlust.com?priority=60"
     ];
 
     extra-trusted-public-keys = [
