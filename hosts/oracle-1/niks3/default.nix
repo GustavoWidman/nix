@@ -93,6 +93,12 @@ in
     cacheUrl = "https://${url}";
     readProxy.enable = true;
 
+    # Nix asks the cache with the lowest priority first. This one keeps our own
+    # projects' builds behind a single USB disk, so every public cache comes
+    # before it (cache.nixos.org advertises 40, cachix 41), and it only answers
+    # for paths nobody else has.
+    priority = 60;
+
     nginx.enable = false;
 
     gc = {
