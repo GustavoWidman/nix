@@ -12,7 +12,8 @@ in
   services.caissa = {
     enable = true;
     virtualHost = domain;
-    # the relay for games against a friend, proxied at /relay/* on the same host
-    relay.enable = true;
+    # caissa's server, proxied at /relay/* on the same host for games against a friend, with
+    # sync off
+    server.enable = true;
   };
 }
