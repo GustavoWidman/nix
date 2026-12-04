@@ -18,15 +18,12 @@ in
     users = [ "adguardhome" ];
   };
 
-  # Host, X-Forwarded-For and X-Forwarded-Proto are the proxy's defaults.
+  # the proxy's defaults name the client to adguard: Host, X-Forwarded-*, and
+  # X-Real-IP, with any CF-Connecting-IP or True-Client-IP a client sent replaced
+  # by its real address.
   services.upstreamer.virtualHosts."dns.r3dlust.com".proxy = {
     to = "https://127.0.0.1:3443";
     tlsSkipVerify = true;
-    headers = {
-      X-Real-IP = "{remote_host}";
-      X-Original-IP = "{remote_host}";
-      CF-Connecting-IP = "{remote_host}";
-    };
   };
 
   services.adguardhome = enabled {
