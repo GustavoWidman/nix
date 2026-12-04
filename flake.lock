@@ -244,14 +244,17 @@
         "flake-parts": "flake-parts_3",
         "nixpkgs": [
           "nixpkgs"
+        ],
+        "upstreamer": [
+          "upstreamer"
         ]
       },
       "locked": {
-        "lastModified": 1796376013,
-        "narHash": "sha256-sv1jHi5HHyf7dQHENJsyUEid91qtLVg9VrbJz7Xv9vE=",
+        "lastModified": 1796377299,
+        "narHash": "sha256-D8ChdlYbDM3EbKkxVYVK9KM2zNdF5QbKdPFdHf9CQQs=",
         "owner": "GustavoWidman",
         "repo": "caissa",
-        "rev": "30c3b34cf4db42cd8b7fbcddceb7795fdb741eec",
+        "rev": "506172199f48b94e7b5e1c8c9aa11eaf6b98e5c7",
         "type": "github"
       },
       "original": {

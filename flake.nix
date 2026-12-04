@@ -129,6 +129,7 @@
     caissa = {
       url = "github:GustavoWidman/caissa";
       inputs.nixpkgs.follows = "nixpkgs";
+      inputs.upstreamer.follows = "upstreamer";
     };
     upstreamer.url = "github:GustavoWidman/upstreamer";
     rocky-bot.url = "git+ssh://git@github.com/GustavoWidman/rocky-bot";
