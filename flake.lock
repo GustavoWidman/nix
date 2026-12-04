@@ -239,6 +239,7 @@
     "caissa": {
       "inputs": {
         "bun2nix": "bun2nix",
+        "crane": "crane",
         "devshell": "devshell",
         "flake-parts": "flake-parts_3",
         "nixpkgs": [
@@ -246,11 +247,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796327782,
-        "narHash": "sha256-YQNnPCjE652NP7GnR4jrZy3KQoJ+zUXjnEZduIU5hDY=",
+        "lastModified": 1796376013,
+        "narHash": "sha256-sv1jHi5HHyf7dQHENJsyUEid91qtLVg9VrbJz7Xv9vE=",
         "owner": "GustavoWidman",
         "repo": "caissa",
-        "rev": "1ad79636d4c1476715b77f20f70b98cc9cd17b09",
+        "rev": "30c3b34cf4db42cd8b7fbcddceb7795fdb741eec",
         "type": "github"
       },
       "original": {
@@ -262,7 +263,7 @@
     "coeus": {
       "inputs": {
         "bun2nix": "bun2nix_2",
-        "crane": "crane",
+        "crane": "crane_2",
         "devshell": "devshell_2",
         "flake-parts": "flake-parts_5",
         "nix-darwin": "nix-darwin",
@@ -305,6 +306,36 @@
     },
     "crane": {
       "locked": {
+        "lastModified": 1796168165,
+        "narHash": "sha256-YWX0RjFUUEPLpV0YAtHc9YNWkcR8Y7RDJ97E5Dmo5gE=",
+        "owner": "ipetkov",
+        "repo": "crane",
+        "rev": "5b11710bb76ad7a97764dc630775a89d34d8c019",
+        "type": "github"
+      },
+      "original": {
+        "owner": "ipetkov",
+        "repo": "crane",
+        "type": "github"
+      }
+    },
+    "crane_10": {
+      "locked": {
+        "lastModified": 1769737823,
+        "narHash": "sha256-DrBaNpZ+sJ4stXm+0nBX7zqZT9t9P22zbk6m5YhQxS4=",
+        "owner": "ipetkov",
+        "repo": "crane",
+        "rev": "b2f45c3830aa96b7456a4c4bc327d04d7a43e1ba",
+        "type": "github"
+      },
+      "original": {
+        "owner": "ipetkov",
+        "repo": "crane",
+        "type": "github"
+      }
+    },
+    "crane_2": {
+      "locked": {
         "lastModified": 1785782307,
         "narHash": "sha256-MPaRdVkf6zZP5fCPxYCi8Dr4pZzgmXzg8T9nVEbp3Mw=",
         "owner": "ipetkov",
@@ -318,7 +349,7 @@
         "type": "github"
       }
     },
-    "crane_2": {
+    "crane_3": {
       "locked": {
         "lastModified": 1794962885,
         "narHash": "sha256-zrweT2tXbcWiJMACOhOr2eYFJKVa6g59ouRaZ3BS5Do=",
@@ -333,7 +364,7 @@
         "type": "github"
       }
     },
-    "crane_3": {
+    "crane_4": {
       "locked": {
         "lastModified": 1793836618,
         "narHash": "sha256-TREenflwEjxOSq292FYwbc3kEm7TDRtXCZRNWEdjBmg=",
@@ -348,7 +379,7 @@
         "type": "github"
       }
     },
-    "crane_4": {
+    "crane_5": {
       "locked": {
         "lastModified": 1785782307,
         "narHash": "sha256-MPaRdVkf6zZP5fCPxYCi8Dr4pZzgmXzg8T9nVEbp3Mw=",
@@ -363,7 +394,7 @@
         "type": "github"
       }
     },
-    "crane_5": {
+    "crane_6": {
       "locked": {
         "lastModified": 1794962885,
         "narHash": "sha256-zrweT2tXbcWiJMACOhOr2eYFJKVa6g59ouRaZ3BS5Do=",
@@ -378,7 +409,7 @@
         "type": "github"
       }
     },
-    "crane_6": {
+    "crane_7": {
       "locked": {
         "lastModified": 1790899423,
         "narHash": "sha256-THGtz65UGJU+sonZidRboyCMk+9DclpMF7pwL4uDV4M=",
@@ -393,7 +424,7 @@
         "type": "github"
       }
     },
-    "crane_7": {
+    "crane_8": {
       "locked": {
         "lastModified": 1775236976,
         "narHash": "sha256-gCgX+AXN7K1gAIEqcLcZHxmC+QoZcwn9m6Z9r2Az+N8=",
@@ -408,28 +439,13 @@
         "type": "github"
       }
     },
-    "crane_8": {
+    "crane_9": {
       "locked": {
         "lastModified": 1793836618,
         "narHash": "sha256-TREenflwEjxOSq292FYwbc3kEm7TDRtXCZRNWEdjBmg=",
         "owner": "ipetkov",
         "repo": "crane",
         "rev": "79fd63528501446749c09f08cad486a58c7d173e",
-        "type": "github"
-      },
-      "original": {
-        "owner": "ipetkov",
-        "repo": "crane",
-        "type": "github"
-      }
-    },
-    "crane_9": {
-      "locked": {
-        "lastModified": 1769737823,
-        "narHash": "sha256-DrBaNpZ+sJ4stXm+0nBX7zqZT9t9P22zbk6m5YhQxS4=",
-        "owner": "ipetkov",
-        "repo": "crane",
-        "rev": "b2f45c3830aa96b7456a4c4bc327d04d7a43e1ba",
         "type": "github"
       },
       "original": {
@@ -1233,7 +1249,7 @@
     "heimdall": {
       "inputs": {
         "bun2nix": "bun2nix_3",
-        "crane": "crane_3",
+        "crane": "crane_4",
         "devshell": "devshell_3",
         "fenix": "fenix_2",
         "flake-parts": "flake-parts_8",
@@ -2041,7 +2057,7 @@
     },
     "norn": {
       "inputs": {
-        "crane": "crane_4",
+        "crane": "crane_5",
         "devshell": "devshell_4",
         "flake-parts": "flake-parts_9",
         "nixpkgs": "nixpkgs_11"
@@ -2095,7 +2111,7 @@
     "phoebe": {
       "inputs": {
         "bun2nix": "bun2nix_4",
-        "crane": "crane_5",
+        "crane": "crane_6",
         "devshell": "devshell_5",
         "flake-parts": "flake-parts_12",
         "nix-darwin": "nix-darwin_3",
@@ -2138,7 +2154,7 @@
     },
     "rift": {
       "inputs": {
-        "crane": "crane_6",
+        "crane": "crane_7",
         "devshell": "devshell_6",
         "fenix": "fenix_3",
         "flake-parts": "flake-parts_14",
@@ -2162,7 +2178,7 @@
     },
     "rocky-bot": {
       "inputs": {
-        "crane": "crane_7",
+        "crane": "crane_8",
         "devshell": "devshell_7",
         "fenix": "fenix_4",
         "flake-parts": "flake-parts_15",
@@ -2190,7 +2206,7 @@
         "caissa": "caissa",
         "coeus": "coeus",
         "copyparty": "copyparty",
-        "crane": "crane_2",
+        "crane": "crane_3",
         "determinate": "determinate",
         "fenix": "fenix",
         "heimdall": "heimdall",
@@ -2667,7 +2683,7 @@
     },
     "upstreamer": {
       "inputs": {
-        "crane": "crane_8",
+        "crane": "crane_9",
         "devshell": "devshell_8",
         "fenix": "fenix_5",
         "flake-parts": "flake-parts_17",
@@ -2709,7 +2725,7 @@
     },
     "zed_2": {
       "inputs": {
-        "crane": "crane_9",
+        "crane": "crane_10",
         "flake-parts": "flake-parts_18",
         "nixpkgs": "nixpkgs_22",
         "rust-overlay": "rust-overlay_2"
