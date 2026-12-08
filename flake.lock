@@ -250,11 +250,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796687272,
-        "narHash": "sha256-XM1A4wYKTp1QWhpBhgpNSe2EaJoGZSTr2CLWp7EpCn0=",
+        "lastModified": 1796688351,
+        "narHash": "sha256-8h/VwyJX1qaxpNcf4fVLL6Mjg/6f5fXjEN6dr/5Qtfo=",
         "owner": "GustavoWidman",
         "repo": "caissa",
-        "rev": "43e4794f3809a331a8e7862d29d98f137b08ca69",
+        "rev": "b81998bcca98dcefff89aca9bae98fb65db9d466",
         "type": "github"
       },
       "original": {
