@@ -85,6 +85,40 @@ let
       /usr/bin/mdutil -i off "$mount_point" >/dev/null
     fi
   '';
+
+  # fseventsd holds every path it journals in memory, so worktree builds and
+  # /private/tmp churn on the Data volume grow it without bound. Nothing on
+  # altar replays event history (Spotlight is off in headless.nix, and there
+  # are no Time Machine backups), and live FSEvents streams still deliver
+  # events for a volume without a journal.
+  disableDataJournal = pkgs.writeShellScript "disable-data-fsevents-journal" ''
+    set -euo pipefail
+    PATH=/usr/bin:/usr/sbin:/bin:/sbin
+
+    journal=/System/Volumes/Data/.fseventsd
+    if [ -e "$journal/no_log" ]; then
+      exit 0
+    fi
+    echo "disabling the event journal on the Data volume..." >&2
+    mkdir -p "$journal"
+    touch "$journal/no_log"
+
+    # The Data volume cannot be remounted, so fseventsd restarts to read
+    # no_log. It answers SIGTERM by writing out its in-memory journal, paging
+    # all of it back in from swap; SIGKILL drops it instead.
+    killall -KILL fseventsd 2>/dev/null || true
+
+    # launchd starts fseventsd again on demand, and the new instance prunes
+    # part of the old journal while this deletes the rest, so files can vanish
+    # under find.
+    for _ in $(seq 1 30); do
+      if pgrep -x fseventsd >/dev/null; then
+        break
+      fi
+      sleep 1
+    done
+    find "$journal" -mindepth 1 -maxdepth 1 -type f ! -name no_log ! -name fseventsd-uuid -delete 2>/dev/null || true
+  '';
 in
 {
   # Runs before launchd agents reload, so kache only starts once its store is
@@ -92,6 +126,7 @@ in
   system.activationScripts.preActivation.text = lib.mkAfter ''
     echo "setting up the Dev volume at ${mountPoint}..." >&2
     ${setupVolume} || echo "warning: Dev volume setup failed" >&2
+    ${disableDataJournal} || echo "warning: disabling the Data volume event journal failed" >&2
   '';
 
   # kache restores artifacts into target directories with reflinks and
