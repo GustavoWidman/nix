@@ -2694,11 +2694,11 @@
         "nixpkgs-bench": "nixpkgs-bench"
       },
       "locked": {
-        "lastModified": 1796962356,
-        "narHash": "sha256-GjymQdDUGeC1wbVdSskknW4s8zuvm+jkwV8QHW6iEkw=",
+        "lastModified": 1797013550,
+        "narHash": "sha256-115usxOdhzdcBbl1t3jTyhV8u0mHMMyoWIlBhuiGyX0=",
         "owner": "GustavoWidman",
         "repo": "upstreamer",
-        "rev": "9490cd65991cf909e981a42ca518916a42530104",
+        "rev": "c20a2643537de91ecd78ae0c6132c580c4e25255",
         "type": "github"
       },
       "original": {
