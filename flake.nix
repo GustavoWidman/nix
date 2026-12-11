@@ -131,7 +131,9 @@
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.upstreamer.follows = "upstreamer";
     };
-    upstreamer.url = "github:GustavoWidman/upstreamer";
+    # upstreamer's release moves `stable` once every system's build is in
+    # cache.r3dlust.com, so no machine compiles upstreamer
+    upstreamer.url = "github:GustavoWidman/upstreamer/stable";
     rocky-bot.url = "git+ssh://git@github.com/GustavoWidman/rocky-bot";
     niks3 = {
       url = "github:Mic92/niks3";
