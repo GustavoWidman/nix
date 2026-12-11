@@ -104,8 +104,8 @@ app_rules = [
 "Meta + Tab" = "switch_to_last_workspace"
 
 # Swallow macOS Hide / Hide Others, as in the AeroSpace config.
-"Meta + H" = { exec = ["/usr/bin/true"] }
-"Meta + Alt + H" = { exec = ["/usr/bin/true"] }
+# "Meta + H" = { exec = ["/usr/bin/true"] }
+# "Meta + Alt + H" = { exec = ["/usr/bin/true"] }
 
 "Alt + 1" = { switch_to_workspace = 0 }
 "Alt + 2" = { switch_to_workspace = 1 }
