@@ -24,8 +24,10 @@ in
       [ -e ${lib.escapeShellArg servicePlist} ] && exit 0
 
       # macos cuts process names to 16 characters, so this matches the main
-      # process by its full path
-      /usr/bin/pgrep -qf '^/Applications/T3 Code \(Nightly\)\.app/Contents/MacOS/T3 Code \(Nightly\)( |$)' && exit 0
+      # process by its full command line. the app's server runs the same
+      # binary with arguments, and a server left behind by a crashed app must
+      # not keep the app from coming back.
+      /usr/bin/pgrep -qf '^/Applications/T3 Code \(Nightly\)\.app/Contents/MacOS/T3 Code \(Nightly\)$' && exit 0
 
       # an update swaps the bundle while the app is down, and the updater
       # relaunches it itself
