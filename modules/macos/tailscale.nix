@@ -1,7 +1,10 @@
 # nix-darwin runs tailscaled but never signs it in. this daemon does, with the
 # fleet's auth key, the way services.tailscale.authKeyFile does on nixos: once
 # at load, only while tailscaled reports it needs a login, and quietly giving
-# up after a few tries. a mac already on the tailnet is left alone.
+# up after a few tries. a mac already on the tailnet gets the fleet's settings
+# with `tailscale set` instead, as tailscaled-set does on nixos, so a manual
+# `tailscale up` that put back tailscale's defaults (its DNS taking over the
+# system resolver among them) is undone at the next load.
 {
   config,
   lib,
@@ -34,8 +37,17 @@ let
       sleep 1
     done
 
+    if [ -z "$current" ] || [ "$current" = NoState ]; then
+      echo "tailscaled is not answering, nothing to do"
+      exit 0
+    fi
+
     if [ "$current" != NeedsLogin ]; then
-      echo "tailscaled is ''${current:-not answering}, nothing to do"
+      if ${tailscale} set ${escapeShellArgs config.tailscale.up-flags}; then
+        echo "tailscaled is $current, applied the fleet's settings"
+      else
+        echo "tailscaled is $current, could not apply the fleet's settings"
+      fi
       exit 0
     fi
 
