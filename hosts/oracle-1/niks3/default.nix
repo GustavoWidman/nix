@@ -9,6 +9,18 @@ let
   url = "cache.r3dlust.com";
   s3Url = "s3.cache.r3dlust.com";
   bucket = "nix-cache-1";
+
+  # the projects whose release.yml, on a push to main, publishes their package
+  # here and moves the `<project>-<system>` pins to it
+  publishers = [
+    "caissa"
+    "coeus"
+    "heimdall"
+    "mnemosyne"
+    "norn"
+    "phoebe"
+    "upstreamer"
+  ];
 in
 {
   imports = [ niks3.nixosModules.default ];
@@ -112,45 +124,40 @@ in
       issuer = "https://token.actions.githubusercontent.com";
       audience = "https://cache.r3dlust.com";
 
-      rules = [
-        {
+      rules =
+        map (project: {
           scopes = [ "write" ];
-          pins = [ "zed-*" ];
+          pins = [ "${project}-*" ];
           boundClaims = {
-            repository = [ "GustavoWidman/zed-autobuild" ];
-            event_name = [
-              "schedule"
-              "workflow_dispatch"
-            ];
-            ref = [ "refs/heads/master" ];
-            workflow_ref = [ "GustavoWidman/zed-autobuild/.github/workflows/build.yml@refs/heads/master" ];
-          };
-        }
-        {
-          scopes = [ "write" ];
-          pins = [
-            "caissa-*"
-            "heimdall-*"
-            "coeus-*"
-            "norn-*"
-            "phoebe-*"
-            "upstreamer-*"
-          ];
-          boundClaims = {
-            repository_owner = [ "GustavoWidman" ];
+            repository = [ "GustavoWidman/${project}" ];
             event_name = [ "push" ];
-            ref = [ "refs/heads/*" ];
+            ref = [ "refs/heads/main" ];
+            workflow_ref = [ "GustavoWidman/${project}/.github/workflows/release.yml@refs/heads/main" ];
           };
-        }
-        {
-          scopes = [ "write" ];
-          boundClaims = {
-            repository = [ "c0h1b4/oxi" ];
-            event_name = [ "push" ];
-            ref = [ "refs/heads/*" ];
-          };
-        }
-      ];
+        }) publishers
+        ++ [
+          {
+            scopes = [ "write" ];
+            pins = [ "zed-*" ];
+            boundClaims = {
+              repository = [ "GustavoWidman/zed-autobuild" ];
+              event_name = [
+                "schedule"
+                "workflow_dispatch"
+              ];
+              ref = [ "refs/heads/master" ];
+              workflow_ref = [ "GustavoWidman/zed-autobuild/.github/workflows/build.yml@refs/heads/master" ];
+            };
+          }
+          {
+            scopes = [ "write" ];
+            boundClaims = {
+              repository = [ "c0h1b4/oxi" ];
+              event_name = [ "push" ];
+              ref = [ "refs/heads/*" ];
+            };
+          }
+        ];
     };
   };
 
