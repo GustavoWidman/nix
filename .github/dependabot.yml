@@ -1,0 +1,16 @@
+# Dependabot moves the commit each action is pinned to, and the version in the
+# comment beside it, once a week, all in one pull request.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directories:
+      - /
+      - /.github/actions/*
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: ci
+      include: scope
+    groups:
+      actions:
+        patterns: ["*"]
