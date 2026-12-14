@@ -50,13 +50,13 @@ jobs:
       ACTION: ${{ inputs.action || 'switch' }}
       REF: ${{ inputs.ref || github.ref_name }}
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ inputs.ref || github.sha }}
 
       # the job evaluates a file and substitutes one closure, which a plain Nix
       # set up from a prebuilt store does in a second
-      - uses: nixbuild/nix-quick-install-action@v35
+      - uses: nixbuild/nix-quick-install-action@9f63be77f412a248c9d9a65a4c82cf066cdf8f0c # v35
         with:
           nix_conf: |
             experimental-features = nix-command flakes pipe-operators
@@ -65,7 +65,7 @@ jobs:
 
       # the action comes from this workflow's own commit, so a dispatch can
       # still deploy a ref from before .github/actions existed
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ github.sha }}
           path: .ci
