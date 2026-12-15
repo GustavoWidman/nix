@@ -98,13 +98,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    oxi = {
-      url = "github:c0h1b4/oxi";
-      inputs.nixpkgs.follows = "nixpkgs";
-      inputs.fenix.follows = "fenix";
-      inputs.crane.follows = "crane";
-      inputs.bun2nix.follows = "portfolio/bun2nix";
-    };
+    oxi.url = "github:c0h1b4/oxi";
 
     copyparty = {
       url = "github:9001/copyparty";
@@ -126,11 +120,7 @@
     zed.url = "github:GustavoWidman/zed-autobuild/cached";
     portfolio.url = "github:GustavoWidman/portfolio";
     heimdall.url = "github:GustavoWidman/heimdall";
-    caissa = {
-      url = "github:GustavoWidman/caissa";
-      inputs.nixpkgs.follows = "nixpkgs";
-      inputs.upstreamer.follows = "upstreamer";
-    };
+    caissa.url = "github:GustavoWidman/caissa";
     # upstreamer's release moves `stable` once every system's build is in
     # cache.r3dlust.com, so no machine compiles upstreamer
     upstreamer.url = "github:GustavoWidman/upstreamer/stable";
