@@ -2142,11 +2142,11 @@
         "nixpkgs": "nixpkgs_14"
       },
       "locked": {
-        "lastModified": 1795195893,
-        "narHash": "sha256-8IHF4bfvgrHU8hQg8rgV9Z6IXxGQzBtSj/5kWcjDTM0=",
+        "lastModified": 1797297589,
+        "narHash": "sha256-PMNDl0RbaxHCrMe2DpeNRYmkH+MR8Rlof6llzrBZ1Ww=",
         "owner": "GustavoWidman",
         "repo": "portfolio",
-        "rev": "7f8ee73310b1aaeea18d93c50d23ce2ac598dc19",
+        "rev": "01646efc23629a8fe131e576bb08afb9524f68db",
         "type": "github"
       },
       "original": {
