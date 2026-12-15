@@ -15,8 +15,11 @@
     # Also prevents printing kernel pointers.
     "kernel.kptr_restrict" = 2;
 
-    # Disable bpf() JIT (to eliminate spray attacks).
-    "net.core.bpf_jit_enable" = false;
+    # Compile BPF programs instead of interpreting them, and blind the constants
+    # of every program, root's included, against JIT spraying. systemd's IP
+    # accounting runs two programs per cgroup level on every packet.
+    "net.core.bpf_jit_enable" = true;
+    "net.core.bpf_jit_harden" = 2;
 
     # Disable ftrace where supported; some kernels reject this runtime write.
     "-kernel.ftrace_enabled" = false;
