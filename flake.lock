@@ -3041,11 +3041,11 @@
         "nixpkgs-bench": "nixpkgs-bench_2"
       },
       "locked": {
-        "lastModified": 1797120735,
-        "narHash": "sha256-RDtgd3ZSjPM1XMbNyuTTsR25MonNorxgw2TIhOwPzqQ=",
+        "lastModified": 1797462990,
+        "narHash": "sha256-1D/7rkxsanjHjPJjTtusjnHhNpOKYJy4QLO0jb17WjA=",
         "owner": "GustavoWidman",
         "repo": "upstreamer",
-        "rev": "725bf832f6b9f9455da4b6cb1657bc1312bccbc1",
+        "rev": "4fe48012a241aa731ca05c303e1f03260da20203",
         "type": "github"
       },
       "original": {
