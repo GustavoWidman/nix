@@ -78,10 +78,16 @@ in
 
   config = lib.mkMerge [
     {
+      # The cache server reads this token too, so it exists on every host.
       secrets.cache-token.file = ./token.age;
 
+      # Local builds are not uploaded: the cache's disk cannot take the
+      # traffic, and it serves only the projects that push to it themselves.
+      # Set enable = true on a host to bring the hook back.
+      services.niks3-auto-upload.enable = lib.mkDefault false;
+    }
+    (lib.mkIf cfg.enable {
       services.niks3-auto-upload = {
-        enable = true;
         # The cache is backed by a single USB HDD; avoid parallel write storms.
         maxConcurrentUploads = 2;
         serverUrl = "https://cache.r3dlust.com";
@@ -89,8 +95,8 @@ in
       };
 
       nix.settings.post-build-hook = lib.mkForce (toString filteredHook);
-    }
-    (lib.optionalAttrs isDarwin {
+    })
+    (lib.mkIf (cfg.enable && isDarwin) {
       # Determinate manages Nix, so nix-darwin's nix.package is unavailable.
       launchd.daemons.niks3-auto-upload.serviceConfig.EnvironmentVariables = lib.mkForce {
         PATH = "/nix/var/nix/profiles/default/bin:/usr/bin:/bin";
