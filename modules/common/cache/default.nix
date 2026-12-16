@@ -96,7 +96,7 @@ in
 
       nix.settings.post-build-hook = lib.mkForce (toString filteredHook);
     })
-    (lib.mkIf (cfg.enable && isDarwin) {
+    (lib.optionalAttrs isDarwin (lib.mkIf cfg.enable {
       # Determinate manages Nix, so nix-darwin's nix.package is unavailable.
       launchd.daemons.niks3-auto-upload.serviceConfig.EnvironmentVariables = lib.mkForce {
         PATH = "/nix/var/nix/profiles/default/bin:/usr/bin:/bin";
@@ -108,6 +108,6 @@ in
       # not by a store path a garbage collection can delete under it.
       environment.etc."nix/niks3-post-build-hook".source = filteredHook;
       determinateNix.customSettings.post-build-hook = "/etc/nix/niks3-post-build-hook";
-    })
+    }))
   ];
 }
