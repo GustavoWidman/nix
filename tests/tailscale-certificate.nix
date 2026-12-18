@@ -2,6 +2,7 @@
 # and a `tailscale cert` that issues self-signed certificates instead of
 # asking let's encrypt: /run/fake-cert/serial numbers the one it hands back,
 # so the test renews by changing it, and /run/fake-cert/fail makes it fail.
+# the vm never joins a tailnet, so `tailscale wait` returns at once.
 #
 # reader-reload and reader-restart read the certificate as the user `reader`,
 # which is not in `users`, so only reloadServices gives them access. each logs
@@ -22,6 +23,9 @@
         # the first path's bin/tailscale wins over the real one
         paths = [
           (pkgs.writeShellScriptBin "tailscale" ''
+            if [ "''${1:-}" = wait ]; then
+              exit 0
+            fi
             if [ "''${1:-}" != cert ]; then
               exec ${lib.getExe pkgs.tailscale} "$@"
             fi
