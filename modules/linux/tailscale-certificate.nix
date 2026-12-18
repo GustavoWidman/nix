@@ -110,6 +110,12 @@ in
           ];
           serviceConfig.Type = "oneshot";
           script = ''
+            # tailscaled answers `cert` only once it has its netmap, seconds
+            # after it starts, so a switch that restarts tailscaled would run
+            # this too early. the netmap is in by the time the interface has
+            # its tailnet address.
+            ${getExe config.services.tailscale.package} wait --timeout=90s
+
             new=$(mktemp -d)
             trap 'rm -rf "$new"' EXIT
             ${getExe config.services.tailscale.package} cert \
