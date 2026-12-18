@@ -1,5 +1,6 @@
 {
   config,
+  lib,
   taproot,
   ...
 }:
@@ -79,6 +80,16 @@ in
           ];
     };
   };
+
+  # taproot binds lab's tailnet address, which exists only once tailscaled has
+  # brought tailscale0 up, seconds after tailscaled itself starts. A switch
+  # that restarts tailscaled starts taproot in that gap: the bind fails, and
+  # the switch fails on the unit it finds waiting to restart. Waiting for the
+  # address keeps the start pending until taproot can bind, within the
+  # unit's start timeout.
+  systemd.services.taproot.serviceConfig.ExecStartPre = lib.mkBefore [
+    "${lib.getExe config.services.tailscale.package} wait"
+  ];
 
   # taproot reads the certificate only at start, so a renewal restarts it.
   tailscale.certificate = {
