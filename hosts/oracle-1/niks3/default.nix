@@ -3,6 +3,7 @@
   lib,
   niks3,
   pkgs,
+  self,
   ...
 }:
 let
@@ -86,6 +87,9 @@ in
 
   services.niks3 = {
     enable = true;
+    # the builds the deploy pushes to the cache, which oracle-1 downloads
+    package = self.packages.${pkgs.stdenv.hostPlatform.system}.niks3;
+    serverPackage = self.packages.${pkgs.stdenv.hostPlatform.system}.niks3-server;
     httpAddr = "127.0.0.1:25915";
     apiTokenFile = config.secrets.cache-token.path;
     signKeyFiles = [ config.secrets.niks3-signing-key.path ];
