@@ -100,8 +100,9 @@ app_rules = [
 "Alt + Z" = { set_workspace_layout = { mode = "stack" } }
 "Alt + Shift + Z" = "reload_config"
 "Alt + F" = "toggle_fullscreen"
-"Alt + Tab" = "next_window"
-"Alt + Shift + Tab" = "prev_window"
+# Every window on the workspace: the stack top to bottom, then floating windows.
+"Alt + Tab" = { cycle_workspace_windows = {} }
+"Alt + Shift + Tab" = { cycle_workspace_windows = { backwards = true } }
 # Takes Cmd+Tab from the macOS app switcher: back and forth between workspaces.
 "Meta + Tab" = "switch_to_last_workspace"
 
