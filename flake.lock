@@ -271,11 +271,11 @@
         "upstreamer": "upstreamer"
       },
       "locked": {
-        "lastModified": 1797644203,
-        "narHash": "sha256-iYhr+PRSMEtgUPCFA95lIbRX2y1OVoU+M3NRB2tSaAk=",
+        "lastModified": 1797646552,
+        "narHash": "sha256-+q2EDeEhFbvCr+LGpk2rJp88eA3xVGkt2a9JUPcOGv8=",
         "owner": "GustavoWidman",
         "repo": "caissa",
-        "rev": "46d4a266e266125526c3686d75b4021328dba241",
+        "rev": "5d5ded6c633caee6f60dad0435a11543dbb1d7d6",
         "type": "github"
       },
       "original": {
