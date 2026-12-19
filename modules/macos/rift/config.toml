@@ -53,6 +53,7 @@ app_rules = [
   { app_id = "dev.zed.Zed", workspace = 0, focus = true },
   { app_id = "dev.zed.Zed-Nightly", workspace = 0, focus = true },
   { app_id = "com.microsoft.VSCode", workspace = 0, focus = true },
+  { app_id = "com.t3tools.t3code", workspace = 0, focus = true },
 
   # terminal
   { app_id = "com.mitchellh.ghostty", workspace = 1, focus = true },
