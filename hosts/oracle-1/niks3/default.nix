@@ -149,6 +149,21 @@ in
               workflow_ref = [ "GustavoWidman/zed-autobuild/.github/workflows/build.yml@refs/heads/master" ];
             };
           }
+          # this repository's deploy pushes niks3 itself, which oracle-1 would
+          # otherwise compile whenever nixpkgs or the niks3 input moves
+          {
+            scopes = [ "write" ];
+            pins = [ "niks3-*" ];
+            boundClaims = {
+              repository = [ "GustavoWidman/nix" ];
+              event_name = [
+                "push"
+                "workflow_dispatch"
+              ];
+              ref = [ "refs/heads/main" ];
+              workflow_ref = [ "GustavoWidman/nix/.github/workflows/deploy.yml@refs/heads/main" ];
+            };
+          }
           {
             scopes = [ "write" ];
             boundClaims = {
