@@ -61,6 +61,7 @@ app_rules = [
 
   # browser
   { app_id = "app.zen-browser.zen", workspace = 2, focus = true },
+  { app_id = "com.ardia.browser", workspace = 2, focus = true },
   { app_id = "com.apple.Safari", workspace = 2, focus = true },
   { app_id = "com.google.Chrome", workspace = 2, focus = true },
 
