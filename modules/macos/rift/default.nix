@@ -9,7 +9,7 @@ lib.mkIf config.isDesktop {
   services.rift = {
     enable = true;
     config = ./config.toml;
-    # Build the fork so native tab focus fixes are included.
+    # The fork cycles workspace windows in layout order (see config.toml).
     package = rift.packages.${pkgs.stdenv.hostPlatform.system}.rift;
   };
 
