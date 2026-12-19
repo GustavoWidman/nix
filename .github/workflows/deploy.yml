@@ -43,52 +43,7 @@ permissions:
   contents: write
 
 jobs:
-  # niks3 as oracle-1 runs it, built here and pushed to the cache before the
-  # fleet switches, so oracle-1 downloads it instead of compiling it. Once the
-  # cache holds a build, this only substitutes it. niks3's OIDC rules let this
-  # workflow, on main, move the niks3-* pins and no others.
-  niks3:
-    runs-on: ubuntu-24.04-arm
-    permissions:
-      contents: read
-      id-token: write
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          ref: ${{ inputs.ref || github.sha }}
-
-      - uses: nixbuild/nix-quick-install-action@e0ea8f6061c766e5c1d927cea8be769a1c5108a9 # v36
-        with:
-          nix_conf: |
-            experimental-features = nix-command flakes pipe-operators
-            substituters = https://cache.nixos.org/ https://cache.r3dlust.com
-            trusted-public-keys = cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY= cache.r3dlust.com-1:Wdkf9mes2ued0P7C7CL3Jax1b4KPuJwQpM3h4G/Z+yI=
-            max-jobs = auto
-
-      - name: Configure the niks3 cache
-        id: cache
-        uses: Mic92/niks3-action@12756b251c7094f5984cb008ed46842c30023367 # v1.9.0
-        with:
-          server-url: https://cache.r3dlust.com
-          substituter: https://cache.r3dlust.com
-          # only the two packages are pushed, below
-          skip-push: true
-
-      - name: Build, push and pin niks3
-        env:
-          NIKS3_BIN: ${{ steps.cache.outputs.binary-dir }}/niks3
-          NIKS3_AUTH_TOKEN_SCRIPT: ${{ steps.cache.outputs.auth-token-script }}
-        run: |
-          set -euo pipefail
-          auth=(--server-url https://cache.r3dlust.com --auth-token-script "$NIKS3_AUTH_TOKEN_SCRIPT")
-          for name in niks3 niks3-server; do
-            path=$(nix build ".#packages.aarch64-linux.$name" --no-link --print-out-paths --print-build-logs)
-            "$NIKS3_BIN" push "${auth[@]}" --max-concurrent-uploads 2 --pin "$name-aarch64-linux" "$path"
-            nix path-info --refresh --store https://cache.r3dlust.com "$path"
-          done
-
   deploy:
-    needs: niks3
     runs-on: ubuntu-24.04
     env:
       TARGETS: ${{ inputs.targets || '@all' }}

@@ -157,20 +157,6 @@
 
       coeus.clientConfig = lib.coeusClientConfig;
 
-      # niks3 as oracle-1 runs it. The deploy builds both on an ARM runner and
-      # pushes them to the cache before the fleet switches, so no machine
-      # compiles them.
-      packages = nixpkgs.lib.genAttrs [ "aarch64-linux" "x86_64-linux" ] (
-        system:
-        let
-          pkgs = nixpkgs.legacyPackages.${system};
-        in
-        {
-          niks3 = pkgs.callPackage "${inputs.niks3}/nix/packages/niks3.nix" { };
-          niks3-server = pkgs.callPackage "${inputs.niks3}/nix/packages/niks3-server.nix" { };
-        }
-      );
-
       # vm tests of this repository's modules
       checks = nixpkgs.lib.genAttrs [ "x86_64-linux" "aarch64-linux" ] (system: {
         tailscale-certificate = nixpkgs.legacyPackages.${system}.testers.runNixOSTest ./tests/tailscale-certificate.nix;
