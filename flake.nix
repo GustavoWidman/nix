@@ -125,8 +125,10 @@
     # cache.r3dlust.com, so no machine compiles upstreamer
     upstreamer.url = "github:GustavoWidman/upstreamer/stable";
     rocky-bot.url = "git+ssh://git@github.com/GustavoWidman/rocky-bot";
+    # oracle-1 runs nixpkgs' niks3, which cache.nixos.org builds; this input
+    # supplies only its module, so it stays on the release nixpkgs ships
     niks3 = {
-      url = "github:Mic92/niks3";
+      url = "github:Mic92/niks3/v1.19.0";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };

@@ -3,7 +3,6 @@
   lib,
   niks3,
   pkgs,
-  self,
   ...
 }:
 let
@@ -57,6 +56,15 @@ in
     };
   };
 
+  # the module comes from the niks3 input and the binary from nixpkgs: a
+  # module from another release may pass flags the binary doesn't know
+  assertions = [
+    {
+      assertion = pkgs.niks3.version == niks3.packages.${pkgs.stdenv.hostPlatform.system}.niks3.version;
+      message = "nixpkgs ships niks3 ${pkgs.niks3.version}: move the niks3 input in flake.nix to v${pkgs.niks3.version}";
+    }
+  ];
+
   # niks3's database is a PostgreSQL 17 cluster in /var/lib/postgresql/17;
   # the package must not follow system.stateVersion to a newer major
   services.postgresql.package = pkgs.postgresql_17;
@@ -87,9 +95,10 @@ in
 
   services.niks3 = {
     enable = true;
-    # the builds the deploy pushes to the cache, which oracle-1 downloads
-    package = self.packages.${pkgs.stdenv.hostPlatform.system}.niks3;
-    serverPackage = self.packages.${pkgs.stdenv.hostPlatform.system}.niks3-server;
+    # nixpkgs' build, which oracle-1 downloads from cache.nixos.org; the
+    # module's own default compiles niks3 from source
+    package = pkgs.niks3;
+    serverPackage = pkgs.niks3;
     httpAddr = "127.0.0.1:25915";
     apiTokenFile = config.secrets.cache-token.path;
     signKeyFiles = [ config.secrets.niks3-signing-key.path ];
