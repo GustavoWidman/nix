@@ -22,7 +22,9 @@ this flake currently knows about 6 hosts:
   into it from anywhere and use it for development work that shouldn't depend
   on whichever laptop is open.
 - **`oracle-1`** (nixos, aarch64): oracle cloud server. formerly the awkward
-  arch box waiting to be ported; now part of the flake like a civilized machine.
+  arch box waiting to be ported; now part of the flake like a civilized machine,
+  just not on linux. it boots [epitaph](https://github.com/GustavoWidman/epitaph-os),
+  my own kernel, and falls back to nixos by itself when that goes wrong.
 - **`oracle-2`** (nixos, aarch64): oracle cloud server that handles backend
   routing and serves most of my personal projects that need to be online.
 
