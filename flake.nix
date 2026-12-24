@@ -125,11 +125,11 @@
     # cache.r3dlust.com, so no machine compiles upstreamer
     upstreamer.url = "github:GustavoWidman/upstreamer/stable";
     rocky-bot.url = "git+ssh://git@github.com/GustavoWidman/rocky-bot";
-    # epitaph moves `stable` once a release is out and its hashes are in the
-    # flake, so no machine compiles epitaph
+    # epitaph moves `stable` once a release's builds are out, so no machine
+    # compiles epitaph. they are made with the nixpkgs that epitaph locks: with
+    # ours in its place they would be other store paths, which nobody has built
     epitaph = {
       url = "github:GustavoWidman/epitaph-os/stable";
-      inputs.nixpkgs.follows = "nixpkgs";
       inputs.home-manager.follows = "home-manager";
     };
     # oracle-1 runs nixpkgs' niks3, which cache.nixos.org builds; this input
