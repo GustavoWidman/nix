@@ -15,6 +15,7 @@ let
   publishers = [
     "caissa"
     "coeus"
+    "epitaph-os"
     "heimdall"
     "mnemosyne"
     "norn"
