@@ -738,11 +738,11 @@
         "systemd-boot-assets": "systemd-boot-assets"
       },
       "locked": {
-        "lastModified": 1797995980,
-        "narHash": "sha256-2vgcT4LKPjv7g92Sg/uasdSYSE96wO09yeF0uJIG2Jc=",
+        "lastModified": 1798139889,
+        "narHash": "sha256-8o2WETtE+3N0dVS7+fzu9nl3/p/2Fc2BRtSI8mZy7L8=",
         "owner": "GustavoWidman",
         "repo": "epitaph-os",
-        "rev": "5463518363f6dec057b186c85bc8184a8511ca68",
+        "rev": "de15b17e433e61e9fdd5755714a80f5035f70019",
         "type": "github"
       },
       "original": {
@@ -2348,11 +2348,11 @@
     },
     "nixpkgs_8": {
       "locked": {
-        "lastModified": 1797460341,
-        "narHash": "sha256-NxW4dvb9hbBje56jymYsBWiG0ychvcbDJknuLDnO7zE=",
+        "lastModified": 1797333387,
+        "narHash": "sha256-9v7b6pvlx1WyNgmmyRbquy/NZUev21epOQBK3x6jFUM=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
+        "rev": "0e38b80e89954d74990f056730ca713b6d95cdd6",
         "type": "github"
       },
       "original": {
