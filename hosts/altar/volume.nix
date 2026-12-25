@@ -86,11 +86,11 @@ let
     fi
   '';
 
-  # fseventsd holds every path it journals in memory, so worktree builds and
-  # /private/tmp churn on the Data volume grow it without bound. Nothing on
-  # altar replays event history (Spotlight is off in headless.nix, and there
-  # are no Time Machine backups), and live FSEvents streams still deliver
-  # events for a volume without a journal.
+  # Nothing on altar replays event history (Spotlight is off in headless.nix,
+  # and there are no Time Machine backups), so the Data volume keeps no event
+  # journal: worktree builds and /private/tmp churn would only fill it with
+  # files. Live FSEvents streams still deliver events for a volume without a
+  # journal. fsevents.nix deals with the memory fseventsd itself leaks.
   disableDataJournal = pkgs.writeShellScript "disable-data-fsevents-journal" ''
     set -euo pipefail
     PATH=/usr/bin:/usr/sbin:/bin:/sbin
