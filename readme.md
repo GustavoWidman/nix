@@ -421,6 +421,22 @@ agenix -e modules/server/phoebe/subscriptions.age   # paste the entry into the a
 
 commit it and deploy, and the screen says notifications are on.
 
+page alerts also go to [t3 code](https://t3.codes) on altar, where a task named
+`phoebe: handle outages` starts a thread for each one. the thread looks at
+everything that is firing, finds the cause and fixes what it can. for a full
+disk it asks the other threads using that machine what may go. what it must
+leave to me, and how far it goes when something is critical and i'm asleep, is
+in the task's prompt, in t3 code's settings. turning the task off there stops it
+at once, without a deploy.
+
+`modules/server/phoebe/responder-url.age` holds the task's webhook url, which is
+all anyone needs to start it. t3 shows it once, when the task is made, so a new
+task means a new secret:
+
+```bash
+agenix -e modules/server/phoebe/responder-url.age
+```
+
 ## custom flakes
 
 this repository pulls in a bunch of project and tool flakes directly from
