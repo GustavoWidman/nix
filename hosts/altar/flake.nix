@@ -6,11 +6,12 @@
     architecture = "aarch64-darwin";
     admin = true;
     address = "100.114.89.75";
-    # its disk runs close to full, so phoebe's disk alerts stay off
-    phoebe.mute = [
-      "DiskAlmostFull"
-      "DiskFillingFast"
-    ];
+    # its disk runs close to full, so phoebe pages under 15 GB free instead
+    # of 50, and says nothing of a disk that would fill up within the day
+    phoebe = {
+      minDiskFree = 0.03;
+      mute = [ "DiskFillingFast" ];
+    };
   };
 
   module =

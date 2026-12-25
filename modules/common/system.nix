@@ -69,6 +69,12 @@ in
           type = types.nullOr types.str;
           default = null;
         };
+        # the share of each disk phoebe wants free, below which it pages.
+        # phoebe's own default is a tenth
+        options.phoebe.minDiskFree = mkOption {
+          type = types.numbers.between 0 1;
+          default = 0.1;
+        };
         # the alerts phoebe never fires for this machine, by name, such as
         # DiskAlmostFull. phoebe refuses a name it has no alert for
         options.phoebe.mute = mkOption {

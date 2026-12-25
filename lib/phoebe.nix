@@ -15,12 +15,14 @@ let
     fleet
     |> filterAttrs (_: machine: machine.address or null != null)
     |> mapAttrs (
-      _: machine: {
+      _: machine:
+      {
         os = machine.class;
         alwaysOn = machine.type != "desktop";
         inherit (machine) address;
-        mute = machine.phoebe.mute or [ ];
       }
+      # what a host sets for itself, like `mute` and `minDiskFree`
+      // machine.phoebe or { }
     );
 
   # hosts/<host>/<service>/phoebe.nix, as the registry's entry of that
