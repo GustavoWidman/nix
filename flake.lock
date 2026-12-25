@@ -738,11 +738,11 @@
         "systemd-boot-assets": "systemd-boot-assets"
       },
       "locked": {
-        "lastModified": 1798139889,
-        "narHash": "sha256-8o2WETtE+3N0dVS7+fzu9nl3/p/2Fc2BRtSI8mZy7L8=",
+        "lastModified": 1798205626,
+        "narHash": "sha256-ugFqDwKtVvFDq/b4iRpEw66wTYo9KO5wQKaGNeJCLps=",
         "owner": "GustavoWidman",
         "repo": "epitaph-os",
-        "rev": "de15b17e433e61e9fdd5755714a80f5035f70019",
+        "rev": "dc8028087884d13814152fedeb6e988b226cd906",
         "type": "github"
       },
       "original": {
