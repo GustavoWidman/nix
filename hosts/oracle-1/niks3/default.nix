@@ -10,18 +10,19 @@ let
   s3Url = "s3.cache.r3dlust.com";
   bucket = "nix-cache-1";
 
-  # the projects whose release.yml, on a push to main, publishes their package
-  # here and moves the `<project>-<system>` pins to it
-  publishers = [
-    "caissa"
-    "coeus"
-    "epitaph-os"
-    "heimdall"
-    "mnemosyne"
-    "norn"
-    "phoebe"
-    "upstreamer"
-  ];
+  # the projects whose release.yml, on a push to the branch named here, publishes
+  # their package and moves the `<project>-<system>` pins to it
+  publishers = {
+    caissa = "main";
+    coeus = "main";
+    epitaph-os = "main";
+    heimdall = "main";
+    mnemosyne = "main";
+    norn = "main";
+    phoebe = "main";
+    portfolio = "master";
+    upstreamer = "main";
+  };
 in
 {
   imports = [ niks3.nixosModules.default ];
@@ -139,14 +140,16 @@ in
       audience = "https://cache.r3dlust.com";
 
       rules =
-        map (project: {
+        lib.mapAttrsToList (project: branch: {
           scopes = [ "write" ];
           pins = [ "${project}-*" ];
           boundClaims = {
             repository = [ "GustavoWidman/${project}" ];
             event_name = [ "push" ];
-            ref = [ "refs/heads/main" ];
-            workflow_ref = [ "GustavoWidman/${project}/.github/workflows/release.yml@refs/heads/main" ];
+            ref = [ "refs/heads/${branch}" ];
+            workflow_ref = [
+              "GustavoWidman/${project}/.github/workflows/release.yml@refs/heads/${branch}"
+            ];
           };
         }) publishers
         ++ [
