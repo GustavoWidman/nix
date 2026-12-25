@@ -2519,11 +2519,11 @@
         "nixpkgs": "nixpkgs_18"
       },
       "locked": {
-        "lastModified": 1798229573,
-        "narHash": "sha256-CBq+8/hnPbE3kd0eh/KmGey9yclXoXm0aiKzKiszzBU=",
+        "lastModified": 1798231508,
+        "narHash": "sha256-Y0+JkVdB1Q3eccw4ne2fbIoRmn0oxS63R4ch9HESOXU=",
         "owner": "GustavoWidman",
         "repo": "portfolio",
-        "rev": "52d80fe7f3b7990479a3d4498a9ce7228f19b09b",
+        "rev": "4bab9d9524916b22ed3f5814fc59b868a85ad150",
         "type": "github"
       },
       "original": {
