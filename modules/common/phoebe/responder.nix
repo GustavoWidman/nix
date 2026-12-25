@@ -31,4 +31,26 @@ in
   systemd.services.alertmanager.restartTriggers = lib.mkIf isNode [
     config.secrets.phoebe-responder-url.file
   ];
+
+  # the thread logs in as r3dlust, with nobody there to type a password. it
+  # can start and stop units and drop old journals; `coeus rollback` and
+  # `coeus reboot` need no root of their own.
+  security.sudo.extraRules = lib.mkIf isNode [
+    {
+      users = [ "r3dlust" ];
+      commands =
+        map
+          (command: {
+            inherit command;
+            options = [ "NOPASSWD" ];
+          })
+          [
+            "${bin}/systemctl start *"
+            "${bin}/systemctl stop *"
+            "${bin}/systemctl restart *"
+            "${bin}/systemctl reset-failed *"
+            "${bin}/journalctl --vacuum-size *"
+          ];
+    }
+  ];
 }

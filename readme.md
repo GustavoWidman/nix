@@ -437,6 +437,12 @@ task means a new secret:
 agenix -e modules/server/phoebe/responder-url.age
 ```
 
+the thread works as r3dlust over ssh, with nobody there to type a password, so
+`modules/common/phoebe/responder.nix` lets r3dlust start, stop and restart units
+and drop old journals on the servers without one. that goes for every program
+running as r3dlust, not only the thread. rolling back and rebooting go through
+`coeus rollback` and `coeus reboot`.
+
 ## custom flakes
 
 this repository pulls in a bunch of project and tool flakes directly from
