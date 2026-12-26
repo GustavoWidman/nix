@@ -443,11 +443,32 @@ and drop old journals on the servers without one. that goes for every program
 running as r3dlust, not only the thread. rolling back and rebooting go through
 `coeus rollback` and `coeus reboot`.
 
+## mnemosyne
+
+the agents on my machines share one memory,
+[mnemosyne](https://github.com/GustavoWidman/mnemosyne). oracle-1 serves it
+(`hosts/oracle-1/mnemosyne/`), on its tailnet address alone, and
+`modules/dev/mnemosyne.nix` gives every machine agents run on `mnem`, the
+command they read and write it with, already pointed there. the dashboard is
+`https://oracle-1.tail4a3ea.ts.net:45732`.
+
+it lets in a device the tailnet policy grants `r3dlust.com/cap/mnemosyne`, and
+nothing else. that is `tag:fleet` and `autogroup:member`, so every machine and
+my phone, and not the runners of CI, which join the tailnet as `tag:ci`. unlike
+[coeus](#coeus)'s grant, this one includes the servers, so whatever runs on one
+can read and write the memory. there is no password to fall back on: a device
+without the grant gets a 403 that says so.
+
+altar copies every memory to `/var/lib/mnemosyne-backup/copies/` once an hour
+(`hosts/altar/mnemosyne-backup/`) and keeps each day's last copy for 30 days.
+phoebe pages when the last copy that worked is more than six hours old. a copy
+goes back into an empty server with `mnem init` and `mnem import <copy>`.
+
 ## custom flakes
 
 this repository pulls in a bunch of project and tool flakes directly from
-github, including `coeus`, `norn`, `phoebe`, `heimdall`, `rocky-bot`, `portfolio`,
-`oxi`, `niks3`, `kache`, `taproot`, `copyparty`, `upstreamer`, and a custom
+github, including `coeus`, `norn`, `phoebe`, `mnemosyne`, `heimdall`, `rocky-bot`,
+`portfolio`, `oxi`, `niks3`, `kache`, `taproot`, `copyparty`, `upstreamer`, and a custom
 autobuild of `zed`. each one's module is imported only
 by the machine that runs it; `lib/system.nix` lists the few every machine gets,
 and `modules/server/upstreamer.nix` gives every server upstreamer, the reverse
