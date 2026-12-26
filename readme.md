@@ -46,9 +46,19 @@ every machine also lists the nixos servers and dev-servers (lab, oracle-1 and
 oracle-2, picked by `lib.isBuilder`) as remote builders for their architecture,
 as `ssh-ng://build@<host>.tail4a3ea.ts.net`, and knows their ssh host keys from
 `hosts/<name>/host.pub`. the builders go by their tailnet names because root
-shares everyone's ssh aliases, and those send `oracle-1` and `oracle-2` to
-public addresses no known_hosts file lists. the macs and desktop-nixos take no
-builds and have no `build` user.
+shares everyone's ssh aliases, and those bring login keys of their own. the
+macs and desktop-nixos take no builds and have no `build` user.
+
+## ssh
+
+sshd answers the tailnet and nobody else. on nixos the firewall opens its port
+on `tailscale0` alone. macos's firewall goes by app, not by interface, so there
+the port still answers, and sshd hangs up on every address outside the tailnet
+before it can try to log in. the `oracle-1` and `oracle-2` aliases go by tailnet
+names for the same reason.
+
+the price: a machine whose tailscaled is down takes no ssh at all, not even from
+the desk next to it. that leaves its own console.
 
 ## coeus
 
@@ -324,6 +334,10 @@ what goes into `hosts/<name>/` and which secrets it gets is decided by
 means editing that file. stopping it halfway is fine: running the same command
 again picks up where it left off. on a mac, finish with `coeus doctor --fix`
 (see [coeus](#coeus)).
+
+the first switch also closes [ssh](#ssh) to everything outside the tailnet, the
+address you gave `--to` included. bootstrap goes on over the tailnet from there,
+but a new machine that never joins it is left with its own console.
 
 ## dns
 
