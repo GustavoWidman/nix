@@ -304,6 +304,7 @@
       },
       "original": {
         "owner": "GustavoWidman",
+        "ref": "stable",
         "repo": "caissa",
         "type": "github"
       }
@@ -327,6 +328,7 @@
       },
       "original": {
         "owner": "GustavoWidman",
+        "ref": "stable",
         "repo": "coeus",
         "type": "github"
       }
@@ -1603,6 +1605,7 @@
       },
       "original": {
         "owner": "GustavoWidman",
+        "ref": "stable",
         "repo": "heimdall",
         "type": "github"
       }
@@ -2628,6 +2631,7 @@
       },
       "original": {
         "owner": "GustavoWidman",
+        "ref": "stable",
         "repo": "norn",
         "type": "github"
       }
