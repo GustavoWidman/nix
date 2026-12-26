@@ -1737,7 +1737,7 @@
       },
       "original": {
         "owner": "GustavoWidman",
-        "ref": "v0.7.0",
+        "ref": "stable",
         "repo": "mnemosyne",
         "type": "github"
       }
@@ -2678,7 +2678,7 @@
       },
       "original": {
         "owner": "GustavoWidman",
-        "ref": "v0.12.6",
+        "ref": "stable",
         "repo": "phoebe",
         "type": "github"
       }
