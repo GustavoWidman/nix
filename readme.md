@@ -394,8 +394,8 @@ never from another machine's configuration:
   `services.phoebe.textfileDirectories`. a unit that isn't in the registry
   still shows up when it fails, just without waking anyone.
 
-phoebe comes pinned to a release tag with its own nixpkgs, since every machine
-installs it: the release already pushed that exact build to the cache, so
+phoebe follows its `stable` branch with its own nixpkgs, since every machine
+installs it: `stable` only moves to a release whose build is in the cache, so
 nobody compiles it. each node keeps 90 days of metrics, up to 10 GB, and 30
 days of logs. the tailnet policy has to let every machine reach every node on
 3100 (loki) and every node reach every machine on 9100 and 9598 (node exporter

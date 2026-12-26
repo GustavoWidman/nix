@@ -54,7 +54,5 @@ passengers = [
 ]
 
 releases = [
-  "mnemosyne",
-  "phoebe",
   { input = "taproot", tag = 'taproot-v\d+\.\d+\.\d+' },
 ]
