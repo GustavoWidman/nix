@@ -1725,16 +1725,16 @@
         "nixpkgs": "nixpkgs_13"
       },
       "locked": {
-        "lastModified": 1798309405,
-        "narHash": "sha256-721+9rrMH2930s0WpduekbUe9ZYdLlSJCy8Cq0x/g7M=",
+        "lastModified": 1798319538,
+        "narHash": "sha256-vGjmo10rU/Rnj7l8q1a77WvA3CteiRsq6ckWgL4gBMY=",
         "owner": "GustavoWidman",
         "repo": "mnemosyne",
-        "rev": "ea1e898c54aaea2067fa1ecd3a1072cd7c18bbdf",
+        "rev": "fe95caf1b5a76aa9cb92de10e412b114a221f28c",
         "type": "github"
       },
       "original": {
         "owner": "GustavoWidman",
-        "ref": "v0.6.2",
+        "ref": "v0.7.0",
         "repo": "mnemosyne",
         "type": "github"
       }
