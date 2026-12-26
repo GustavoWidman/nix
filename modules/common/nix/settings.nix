@@ -27,11 +27,21 @@ let
   flakes = removeAttrs inputs [ "self" ] |> filterAttrs (const <| isType "flake");
   registry = flakes // { default = inputs.nixpkgs; } |> mapAttrs (_: flake: { inherit flake; });
 
+  # the weekly nh clean alone lets a machine that builds all day fill its disk
+  # first. nix also collects while it builds: under min-free it deletes unused
+  # paths until max-free is free, and no generation
+  gib = 1024 * 1024 * 1024;
+  collectWhenLow = {
+    min-free = 50 * gib;
+    max-free = 100 * gib;
+  };
+
   inherit (config.metadata) extra-platforms;
   # extra-platforms = [ ] turns off nix's default platforms (i686-linux,
   # x86_64-v*), so it is set only when the machine builds for more
   settings =
     (import <| self + /flake.nix).nixConfig
+    // collectWhenLow
     // optionalAttrs (extra-platforms != [ ]) { inherit extra-platforms; };
   includeGithubToken = "!include ${config.secrets.github-token-nix-conf.path}";
 
