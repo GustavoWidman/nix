@@ -116,7 +116,7 @@
     phoebe.url = "github:GustavoWidman/phoebe/v0.12.3";
     # the same: a release tag with its own nixpkgs, whose builds are in
     # cache.r3dlust.com
-    mnemosyne.url = "github:GustavoWidman/mnemosyne/v0.6.1";
+    mnemosyne.url = "github:GustavoWidman/mnemosyne/v0.6.2";
 
     # zed-autobuild moves `cached` only once every system's build is in
     # cache.r3dlust.com, so no machine compiles zed
