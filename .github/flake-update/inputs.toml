@@ -23,6 +23,7 @@ triggers = [
   "coeus",
   "determinate",
   "heimdall",
+  "mnemosyne",
   "nixpkgs",
   "norn",
   "oxi",
@@ -53,6 +54,7 @@ passengers = [
 ]
 
 releases = [
+  "mnemosyne",
   "phoebe",
   { input = "taproot", tag = 'taproot-v\d+\.\d+\.\d+' },
 ]
