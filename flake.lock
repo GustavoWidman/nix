@@ -2498,16 +2498,16 @@
         "nixpkgs": "nixpkgs_17"
       },
       "locked": {
-        "lastModified": 1798001994,
-        "narHash": "sha256-atO6hd80Oouo5Wnv+J30gtqsaOQUI+9c6JHJ1QgDrA8=",
+        "lastModified": 1798245601,
+        "narHash": "sha256-HpW99tv0XkeI+jV8RnuXFc1HIWQxTc3lB//wV+ENA9E=",
         "owner": "GustavoWidman",
         "repo": "phoebe",
-        "rev": "bc58d391f1f8c11c4fa388eb6330ffdf96843a01",
+        "rev": "0684dbf1c73a4fb84fe14e704973927a17e45404",
         "type": "github"
       },
       "original": {
         "owner": "GustavoWidman",
-        "ref": "v0.10.1",
+        "ref": "v0.12.0",
         "repo": "phoebe",
         "type": "github"
       }
