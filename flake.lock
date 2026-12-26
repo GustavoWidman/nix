@@ -294,11 +294,11 @@
         "nixpkgs": "nixpkgs_5"
       },
       "locked": {
-        "lastModified": 1798244983,
-        "narHash": "sha256-e7Ije6y1ZgabUozGgRsHpnruRDwVVkwb/a+qc7eaoDA=",
+        "lastModified": 1798251743,
+        "narHash": "sha256-jvDB4LPvImpTd/rsPGmgFRM9Px/8DiBHIghtK7nkR5A=",
         "owner": "GustavoWidman",
         "repo": "coeus",
-        "rev": "fd7b68d266ec6cfb3353589b548011a131b6dbf8",
+        "rev": "38f28534370dce3efa35719726bc467b6b4c125e",
         "type": "github"
       },
       "original": {
