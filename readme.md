@@ -112,6 +112,13 @@ agenix -e modules/common/coeus/push/subscriptions.age   # paste the entry into t
 commit it and deploy, and `coeus push test` says hello to every device on the
 list.
 
+the dashboard also gives orders: deploy, cancel, catch up, roll back, reboot.
+it takes them only on the tailnet, from a signed-in device that the tailnet
+policy grants `r3dlust.com/cap/coeus`, and the four serving machines hold the
+fleet key for it (`services.coeus.web.control` in `modules/common/tunnel.nix`).
+the grant names my own devices one by one and never `tag:fleet`: whatever runs
+on a server could otherwise sign in from there and deploy to everything else.
+
 one-time step on each mac: nix-darwin needs full disk access to create or
 delete users, and only a person can grant it. coeus runs activations under its
 own `coeus-launcher`, installed once and never replaced, so the grant outlives

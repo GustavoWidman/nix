@@ -42,6 +42,11 @@ in
       file = ../server/tunnel/credentials.age;
       owner = lib.mkIf config.isDarwin "_coeusweb";
     };
+    # the fleet key once more: `coeus-key` belongs to the main user
+    coeus-control-key = {
+      file = ./coeus/key.age;
+      owner = lib.mkIf config.isDarwin "_coeusweb";
+    };
   };
 
   services.coeus.web = lib.mkIf (lib.servesCoeusWeb config.metadata) {
@@ -56,13 +61,30 @@ in
       inherit id;
       credentialsFile = config.secrets.coeus-tunnel.path;
     };
+    # orders from the app, for whoever the tailnet policy grants
+    # `r3dlust.com/cap/coeus`. that must not be a server: any program there
+    # could then deploy to the whole fleet
+    control = {
+      enable = true;
+      keyFile = config.secrets.coeus-control-key.path;
+    };
   };
 }
-# coeus web reads its session key once, when it starts. on nixos the key
-# reaches it as a credential, so a new key restarts it; launchd on a mac keeps
-# running it with the old key until it restarts
+# coeus web reads its settings and keys once, when it starts. on nixos the
+# module restarts it for new settings, and this for new keys. launchd restarts
+# a daemon only when its own definition changes, so on a mac that names them all
 // lib.optionalAttrs (!isDarwin) {
   systemd.services.coeus-web.restartTriggers = lib.mkIf web.enable [
     config.secrets.coeus-session-key.file
+    config.secrets.coeus-control-key.file
   ];
+}
+// lib.optionalAttrs isDarwin {
+  launchd.daemons.coeus-web = lib.mkIf web.enable {
+    serviceConfig.EnvironmentVariables.COEUS_WEB_READS = lib.concatMapStringsSep " " (file: "${file}") [
+      config.environment.etc."coeus/web.toml".source
+      config.secrets.coeus-session-key.file
+      config.secrets.coeus-control-key.file
+    ];
+  };
 }
