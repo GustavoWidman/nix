@@ -447,17 +447,26 @@ running as r3dlust, not only the thread. rolling back and rebooting go through
 
 the agents on my machines share one memory,
 [mnemosyne](https://github.com/GustavoWidman/mnemosyne). oracle-1 serves it
-(`hosts/oracle-1/mnemosyne/`), on its tailnet address alone, and
-`modules/dev/mnemosyne.nix` gives every machine agents run on `mnem`, the
-command they read and write it with, already pointed there. the dashboard is
-`https://oracle-1.tail4a3ea.ts.net:45732`.
+(`hosts/oracle-1/mnemosyne/`), and `modules/dev/mnemosyne.nix` gives every
+machine agents run on `mnem`, the command they read and write it with, already
+pointed there. the dashboard is `https://mnemosyne.r3dlust.com`, and the api and
+mcp are at `https://mnem.r3dlust.com`.
 
-it lets in a device the tailnet policy grants `r3dlust.com/cap/mnemosyne`, and
-nothing else. that is `tag:fleet` and `autogroup:member`, so every machine and
-my phone, and not the runners of CI, which join the tailnet as `tag:ci`. unlike
+both names are public, and who comes by them decides what is there. a machine
+agents run on resolves them to oracle-1's tailnet address (`dns.hosts`), and the
+server lets it in as itself. that takes a grant of `r3dlust.com/cap/mnemosyne`
+in the tailnet policy, which `tag:fleet` and `autogroup:member` have, and the
+runners of CI, which join the tailnet as `tag:ci`, don't. unlike
 [coeus](#coeus)'s grant, this one includes the servers, so whatever runs on one
-can read and write the memory. there is no password to fall back on: a device
-without the grant gets a 403 that says so.
+can read and write the memory.
+
+everyone else gets a way to ask, and the tailnet answers. `sign in` on the
+dashboard takes a browser to oracle-1's tailnet address and back, so it works
+with tailscale on, and after that the browser reads the memory without it for a
+week. claude's connector for `https://mnem.r3dlust.com/mcp/default` opens a page
+that asks whether claude may read, or read and write, and only a machine on the
+tailnet gets to say. `https://mnemosyne.r3dlust.com/-/access` lists whoever was
+let in like that, and throws them out again.
 
 altar copies every memory to `/var/lib/mnemosyne-backup/copies/` once an hour
 (`hosts/altar/mnemosyne-backup/`) and keeps each day's last copy for 30 days.
