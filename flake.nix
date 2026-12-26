@@ -121,7 +121,9 @@
     # zed-autobuild moves `cached` only once every system's build is in
     # cache.r3dlust.com, so no machine compiles zed
     zed.url = "github:GustavoWidman/zed-autobuild/cached";
-    portfolio.url = "github:GustavoWidman/portfolio";
+    # the portfolio's release moves `stable` once every system's build is in
+    # cache.r3dlust.com, so no machine builds the site
+    portfolio.url = "github:GustavoWidman/portfolio/stable";
     heimdall.url = "github:GustavoWidman/heimdall";
     caissa.url = "github:GustavoWidman/caissa";
     # upstreamer's release moves `stable` once every system's build is in
