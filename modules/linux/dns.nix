@@ -14,7 +14,7 @@ let
 in
 {
   services.dnsproxy = enabled {
-    flags = [ "--config-path=${../common/dns/config.yaml}" ];
+    flags = config.dns.arguments;
   };
 
   systemd.services.dnsproxy = {
