@@ -33,6 +33,7 @@ triggers = [
   "rocky-bot",
   "taproot",
   "upstreamer",
+  "upstreamer-site",
   "zed",
 ]
 
@@ -56,5 +57,6 @@ passengers = [
 releases = [
   "mnemosyne",
   "phoebe",
+  "upstreamer-site",
   { input = "taproot", tag = 'taproot-v\d+\.\d+\.\d+' },
 ]
