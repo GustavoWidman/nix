@@ -13,6 +13,18 @@ let
   volumeUUID = "7790E6B2-A11E-48A2-AAE2-AAA5DC3725CD";
   mountPoint = "${user.home}/GitHub";
 
+  # folders of the home directory that builds and agents fill with files. on
+  # the Dev volume they skip the event journal, and kache can share files with
+  # the builds in them.
+  homeFolders = [
+    "bun"
+    "cache"
+    "cargo"
+    "claude"
+    "local"
+    "t3"
+  ];
+
   diskutil = "/usr/sbin/diskutil";
 
   setupVolume = pkgs.writeShellScript "setup-dev-volume" ''
@@ -79,6 +91,20 @@ let
       mount_volume
       find "$mount_point/.fseventsd" -mindepth 1 ! -name no_log -delete
     fi
+
+    # their names on the volume have no dot, so nothing that looks for `.claude`
+    # or `.cargo` in the parents of a worktree finds these. a folder that is
+    # still a directory in the home directory holds data and stays there.
+    for name in ${lib.escapeShellArgs homeFolders}; do
+      link=${lib.escapeShellArg user.home}/.$name
+      if [ ! -e "$link" ] && [ ! -L "$link" ]; then
+        install -d -o ${user.name} -g staff -m 700 "$mount_point/.home" "$mount_point/.home/$name"
+        ln -s "$mount_point/.home/$name" "$link"
+        chown -h ${user.name}:staff "$link"
+      elif [ ! -L "$link" ]; then
+        echo "warning: $link is a directory outside the Dev volume" >&2
+      fi
+    done
 
     touch "$mount_point/.metadata_never_index"
     if ! /usr/bin/mdutil -s "$mount_point" | grep -q 'Indexing disabled'; then
