@@ -121,15 +121,14 @@ let
   '';
 in
 {
-  # Runs before launchd agents reload, so kache only starts once its store is
-  # on the volume.
   system.activationScripts.preActivation.text = lib.mkAfter ''
     echo "setting up the Dev volume at ${mountPoint}..." >&2
     ${setupVolume} || echo "warning: Dev volume setup failed" >&2
     ${disableDataJournal} || echo "warning: disabling the Data volume event journal failed" >&2
   '';
 
-  # kache restores artifacts into target directories with reflinks and
-  # hardlinks, which only work within one volume.
-  services.kache.settings.cache.local_store = "${mountPoint}/.kache";
+  # kache shares files with target directories by reflink, which only works
+  # within one volume. Most builds run in worktrees under the home directory, so
+  # the store is on the system volume with them.
+  services.kache.settings.cache.local_store = "${user.home}/Library/Caches/kache";
 }
