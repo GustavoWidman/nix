@@ -2695,6 +2695,7 @@
       },
       "original": {
         "owner": "GustavoWidman",
+        "ref": "stable",
         "repo": "portfolio",
         "type": "github"
       }
