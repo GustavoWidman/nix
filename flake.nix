@@ -108,9 +108,7 @@
 
     # a release tag with taproot's own nixpkgs, which 265866.cachix.org builds
     taproot.url = "github:265866/taproot/taproot-v0.13.0";
-    coeus.url = "github:GustavoWidman/coeus";
     kache.url = "github:kunobi-ninja/kache";
-    norn.url = "github:GustavoWidman/norn";
     # a release tag with phoebe's own nixpkgs, which phoebe's release pushes to
     # cache.r3dlust.com, so no machine compiles it
     phoebe.url = "github:GustavoWidman/phoebe/v0.12.6";
@@ -121,11 +119,13 @@
     # zed-autobuild moves `cached` only once every system's build is in
     # cache.r3dlust.com, so no machine compiles zed
     zed.url = "github:GustavoWidman/zed-autobuild/cached";
-    # the portfolio's release moves `stable` once every system's build is in
-    # cache.r3dlust.com, so no machine builds the site
+    # a release of any of these moves its `stable` once every system's build is in
+    # cache.r3dlust.com, so no machine compiles them
+    caissa.url = "github:GustavoWidman/caissa/stable";
+    coeus.url = "github:GustavoWidman/coeus/stable";
+    heimdall.url = "github:GustavoWidman/heimdall/stable";
+    norn.url = "github:GustavoWidman/norn/stable";
     portfolio.url = "github:GustavoWidman/portfolio/stable";
-    heimdall.url = "github:GustavoWidman/heimdall";
-    caissa.url = "github:GustavoWidman/caissa";
     # upstreamer's release moves `stable` once every system's build is in
     # cache.r3dlust.com, so no machine compiles upstreamer
     upstreamer.url = "github:GustavoWidman/upstreamer/stable";
