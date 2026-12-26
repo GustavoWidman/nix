@@ -22,6 +22,7 @@ let
     "phoebe"
     "portfolio"
     "upstreamer"
+    "upstreamer-site"
   ];
 in
 {
