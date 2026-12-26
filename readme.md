@@ -102,8 +102,8 @@ that's all this channel carries; outages and every other alert come from
 [phoebe](#phoebe). the key that signs them and the list of devices are
 `modules/common/coeus/push/vapid.age` and `subscriptions.age`; every machine
 opens both, and CI opens them in memory with `COEUS_PUSH_IDENTITY`, the private
-half of `.github/ci.pub`. a device subscribes on the dashboard's "this device"
-screen, which shows the entry to add:
+half of `.github/ci.pub`. a device subscribes in the dashboard's settings, which
+show the entry to add:
 
 ```bash
 agenix -e modules/common/coeus/push/subscriptions.age   # paste the entry into the array
