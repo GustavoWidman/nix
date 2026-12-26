@@ -1,10 +1,12 @@
 {
+  config,
+  lib,
   pkgs,
   ...
 }:
 {
   launchd.daemons.dnsproxy = {
-    command = "${pkgs.dnsproxy}/bin/dnsproxy --config-path=${../common/dns/config.yaml}";
+    command = "${lib.getExe pkgs.dnsproxy} ${lib.escapeShellArgs config.dns.arguments}";
     serviceConfig = {
       KeepAlive = true;
       RunAtLoad = true;
