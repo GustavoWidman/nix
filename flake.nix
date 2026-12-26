@@ -127,6 +127,9 @@
     # upstreamer's release moves `stable` once every system's build is in
     # cache.r3dlust.com, so no machine compiles upstreamer
     upstreamer.url = "github:GustavoWidman/upstreamer/stable";
+    # a release tag, as its release pushes the built site to cache.r3dlust.com
+    # first, so oracle-1 does not build it
+    upstreamer-site.url = "github:GustavoWidman/upstreamer-site/v0.4.1";
     rocky-bot.url = "git+ssh://git@github.com/GustavoWidman/rocky-bot";
     # epitaph moves `stable` once a release's builds are out, so no machine
     # compiles epitaph. they are made with the nixpkgs that epitaph locks: with
