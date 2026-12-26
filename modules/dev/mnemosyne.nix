@@ -20,10 +20,9 @@
 
   home-manager.sharedModules = [
     {
-      # a file and not a variable, since agents also start outside of a shell.
-      # it holds the address, so that no command waits for a name to resolve
+      # a file and not a variable, since agents also start outside of a shell
       xdg.configFile."mnemosyne/config.toml".source = (pkgs.formats.toml { }).generate "mnemosyne.toml" {
-        url = "http://${lib.fleet.oracle-1.address}:45732";
+        url = "https://mnem.r3dlust.com";
       };
     }
   ];
