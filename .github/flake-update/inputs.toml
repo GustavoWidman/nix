@@ -32,6 +32,7 @@ triggers = [
   "portfolio",
   "rift",
   "rocky-bot",
+  "surtr",
   "taproot",
   "upstreamer",
   "zed",
