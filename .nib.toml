@@ -1,0 +1,16 @@
+[lint]
+# most inputs keep the nixpkgs they lock on purpose, so that their builds are
+# the ones a cache holds
+ignore = ["duplicate-flake-input"]
+
+[eval]
+# every machine, so that a module is checked against the ones that import it.
+# the first also stands in for files no machine imports
+configurations = [
+  "altar",
+  "laptop-mac",
+  "desktop-nixos",
+  "lab",
+  "oracle-1",
+  "oracle-2",
+]
