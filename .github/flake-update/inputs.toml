@@ -48,6 +48,7 @@ passengers = [
   "homebrew-cask",
   "homebrew-core",
   "kache",
+  "nib",
   "niks3",
   "nix-darwin",
   "nix-homebrew",
