@@ -3189,11 +3189,11 @@
         "nixpkgs": "nixpkgs_24"
       },
       "locked": {
-        "lastModified": 1798337587,
-        "narHash": "sha256-9BfASTWQW+NOo35/T8g79apfotnF8WaUGBUrFFK48io=",
+        "lastModified": 1798409351,
+        "narHash": "sha256-m0tA8x6LObNFC9u27AOxX6qHwjR/169TpTHMn40yq2M=",
         "owner": "GustavoWidman",
         "repo": "phoebe",
-        "rev": "63fbf3252dc6da4ed07d7aa55a42d4b293bfcc06",
+        "rev": "6a55bc4a4306a0c0a1b50dbfc84e7054be8cd3d0",
         "type": "github"
       },
       "original": {
