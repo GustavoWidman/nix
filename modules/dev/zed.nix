@@ -2,6 +2,7 @@
   config,
   self,
   pkgs,
+  nib,
   zed,
   lib,
   ...
@@ -15,6 +16,9 @@ let
     filter
     mkIf
     ;
+
+  zedData =
+    if pkgs.stdenv.hostPlatform.isDarwin then "Library/Application Support/Zed" else ".local/share/zed";
 in
 {
   home-manager.sharedModules = [
@@ -84,7 +88,8 @@ in
               };
               language_servers = [
                 "!nil"
-                "nixd"
+                "!nixd"
+                "nib"
                 "discord_presence"
               ];
             };
@@ -234,16 +239,6 @@ in
                 arguments = [ "--stdio" ];
               };
             };
-            nil = {
-              settings = {
-                nix = {
-                  flake = {
-                    autoEvalInputs = true;
-                    nixpkgsInputName = "nixpkgs";
-                  };
-                };
-              };
-            };
             oxlint = {
               initialization_options = {
                 settings = {
@@ -388,6 +383,12 @@ in
     }
     (mkIf config.isDevServer {
       programs.zed-editor.installRemoteServer = true;
+    })
+    # Zed's registry does not carry nib's extension. It is wasm, the same for
+    # every system, so nib-autobuild builds it once, on x86_64-linux. Zed copies
+    # it to the dev servers it connects to.
+    (mkIf (!config.isDevServer) {
+      home.file."${zedData}/extensions/installed/nib".source = nib.packages.x86_64-linux.zed-extension;
     })
   ];
 }
