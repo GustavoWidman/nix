@@ -56,9 +56,15 @@ in
     options = [ "noatime" ];
   };
 
-  swapDevices = [
-    {
-      device = "/dev/disk/by-label/swap";
-    }
-  ];
+  # swap stays in memory, compressed, and as large as the memory itself. it takes none until
+  # something is swapped out
+  zramSwap = enabled {
+    memoryPercent = 100;
+  };
+  boot.kernel.sysctl = {
+    # compressing a page costs less than reading one back from the disk
+    "vm.swappiness" = 180;
+    # nothing is gained from reading the neighbours of a page in memory
+    "vm.page-cluster" = 0;
+  };
 }
