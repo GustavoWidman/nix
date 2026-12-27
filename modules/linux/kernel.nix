@@ -57,8 +57,10 @@
     # Do not enforce module signatures or lockdown without a trusted module
     # signing setup: rejecting storage drivers prevents the initrd mounting root.
 
-    # Enable buddy allocator free poisoning.
-    "page_poison=1"
+    # Clear memory as it is handed out, so that nothing leaks from its last user.
+    # page_poison=1 would turn this off, and overwrites all of the memory at boot
+    # (3.4 seconds for 64 GB).
+    "init_on_alloc=1"
 
     # Performance improvement for direct-mapped memory-side-cache utilization, reduces the predictability of page allocations.
     "page_alloc.shuffle=1"
