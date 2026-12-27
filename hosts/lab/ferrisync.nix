@@ -2,7 +2,7 @@
 # page cache before a cold-cache run. Deleting this file undoes both on the next switch.
 { pkgs, ... }:
 let
-  lan = "ens18";
+  lan = "lan0";
   subnet = "192.168.101.0/24";
   # 19876 is the server port of a research baseline (ParaSync); 45800-45899 is the range
   # ferrisync's direct data streams bind to when told to.
