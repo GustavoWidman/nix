@@ -1,6 +1,7 @@
 {
   config,
   pkgs,
+  nib,
   lib,
   ...
 }:
@@ -19,6 +20,6 @@ in
     ]
     ++ optionals config.isDev [
       nixfmt
-      nixd
+      nib.packages.${stdenv.hostPlatform.system}.default
     ];
 }

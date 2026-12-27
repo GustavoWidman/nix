@@ -110,6 +110,11 @@
     taproot.url = "github:265866/taproot/taproot-v0.13.0";
     kache.url = "github:kunobi-ninja/kache";
 
+    # nib-autobuild moves `cached` only once nib's builds for macs and x86_64-linux
+    # are in cache.r3dlust.com, so no machine compiles nib. they are made with the
+    # nixpkgs nib locks, so it does not follow ours
+    nib.url = "github:GustavoWidman/nib-autobuild/cached";
+
     # zed-autobuild moves `cached` only once every system's build is in
     # cache.r3dlust.com, so no machine compiles zed
     zed.url = "github:GustavoWidman/zed-autobuild/cached";
