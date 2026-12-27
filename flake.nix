@@ -129,6 +129,7 @@
     norn.url = "github:GustavoWidman/norn/stable";
     phoebe.url = "github:GustavoWidman/phoebe/stable";
     portfolio.url = "github:GustavoWidman/portfolio/stable";
+    surtr.url = "github:GustavoWidman/surtr/stable";
     # upstreamer's release moves `stable` once every system's build is in
     # cache.r3dlust.com, so no machine compiles upstreamer
     upstreamer.url = "github:GustavoWidman/upstreamer/stable";
