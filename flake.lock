@@ -319,11 +319,11 @@
         "nixpkgs": "nixpkgs_5"
       },
       "locked": {
-        "lastModified": 1798320391,
-        "narHash": "sha256-xREAJgHSrmJl9oP76BEHok01O2utM9/bJs7oUmMXXlg=",
+        "lastModified": 1798337459,
+        "narHash": "sha256-GMWbHDNwY2QYwXfcSBVCDHyCT6hS1jsKPDywZaHLMLM=",
         "owner": "GustavoWidman",
         "repo": "coeus",
-        "rev": "d8511f04239b2fcb894940dcdc2bc0f3aa047e7e",
+        "rev": "ef60130607c611094ba539d4381eb8c1236d5b5c",
         "type": "github"
       },
       "original": {
@@ -2669,11 +2669,11 @@
         "nixpkgs": "nixpkgs_19"
       },
       "locked": {
-        "lastModified": 1798324839,
-        "narHash": "sha256-93mE7z4lKc+TyLFxEFpJYdAdaPOD5zAZAdLdtdcghlw=",
+        "lastModified": 1798337587,
+        "narHash": "sha256-9BfASTWQW+NOo35/T8g79apfotnF8WaUGBUrFFK48io=",
         "owner": "GustavoWidman",
         "repo": "phoebe",
-        "rev": "c6b321156b66c0fc3aa7c00ff5f7f0bfb8465c55",
+        "rev": "63fbf3252dc6da4ed07d7aa55a42d4b293bfcc06",
         "type": "github"
       },
       "original": {
