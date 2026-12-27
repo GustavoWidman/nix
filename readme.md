@@ -487,6 +487,26 @@ altar copies every memory to `/var/lib/mnemosyne-backup/copies/` once an hour
 phoebe pages when the last copy that worked is more than six hours old. a copy
 goes back into an empty server with `mnem init` and `mnem import <copy>`.
 
+## bifrost
+
+`bifrost open 3000` on any machine makes its port 3000 public at
+`https://<name>.preview.r3dlust.com`, for two days at most. it's how agents show
+me what they built, and [bifrost](https://github.com/GustavoWidman/bifrost)'s
+readme has the rest of the command.
+
+oracle-1 keeps the bridges (`hosts/oracle-1/bifrost/`). its upstreamer holds the
+wildcard certificates and hands every name under them to bifrost, which carries
+the request over the tailnet to the machine that opened it. only `tag:fleet` may
+open bridges.
+
+`--tailscale` keeps a bridge to the tailnet. its address is under
+`tail.preview.r3dlust.com`, which resolves to oracle-1's tailnet address, so
+there's nothing to reach from anywhere else.
+
+`modules/common/bifrost.nix` puts the command on every machine, and
+`modules/dev/bifrost.nix` links the skill that comes with it into
+`~/.claude/skills` and `~/.agents/skills` on the ones agents run on.
+
 ## custom flakes
 
 this repository pulls in a bunch of project and tool flakes directly from
