@@ -22,6 +22,7 @@ let
     "norn"
     "phoebe"
     "portfolio"
+    "surtr"
     "upstreamer"
     "upstreamer-site"
   ];
