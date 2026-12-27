@@ -31,6 +31,9 @@ in
     lib.genAttrs' [ zone tailnetZone ] (
       domain:
       lib.nameValuePair "*.${domain}" {
+        # logrotate takes a * in a log's name for a pattern. the first host's
+        # would match the second's log too, and a log listed twice is an error
+        accessLog.path = "/var/log/upstreamer/access-_.${domain}.log";
         tls.acmeCert = domain;
         proxy.to = keeper;
       }
