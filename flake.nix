@@ -116,6 +116,7 @@
     # a release of any of these moves its `stable` once every system's build is in
     # cache.r3dlust.com, so no machine compiles them. those builds are made with the
     # nixpkgs each one locks, so none of them follows ours
+    bifrost.url = "github:GustavoWidman/bifrost/stable";
     caissa.url = "github:GustavoWidman/caissa/stable";
     coeus.url = "github:GustavoWidman/coeus/stable";
     heimdall.url = "github:GustavoWidman/heimdall/stable";
