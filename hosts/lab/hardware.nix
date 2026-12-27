@@ -24,6 +24,8 @@ in
     "panic=30"
   ];
   systemd.settings.Manager.RuntimeWatchdogSec = "30s";
+  # without the usb disk the rest of the system still comes up, and takes a login
+  systemd.enableEmergencyMode = false;
 
   hardware.cpu.amd.updateMicrocode = true;
 
