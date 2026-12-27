@@ -3090,11 +3090,11 @@
         "nixpkgs": "nixpkgs_25"
       },
       "locked": {
-        "lastModified": 1798334345,
-        "narHash": "sha256-Y4j1t4Ws7mvOGduP8K/uxz7V9FF9RLEiE1Z1H9vy++I=",
+        "lastModified": 1798353445,
+        "narHash": "sha256-HDvHbSdTE4qu94jLPl0R1S1VNP1LhUXcNn6qB3yT89I=",
         "owner": "GustavoWidman",
         "repo": "portfolio",
-        "rev": "4749490a467353c0e34a7607005043d190bb5fc7",
+        "rev": "761e9f0ba4b478a69996634323aef446f9281b36",
         "type": "github"
       },
       "original": {
