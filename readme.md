@@ -490,7 +490,7 @@ goes back into an empty server with `mnem init` and `mnem import <copy>`.
 ## bifrost
 
 `bifrost open 3000` on any machine makes its port 3000 public at
-`https://<name>.preview.r3dlust.com`, for two days at most. it's how agents show
+`https://<name>.bifrost.r3dlust.com`, for two days at most. it's how agents show
 me what they built, and [bifrost](https://github.com/GustavoWidman/bifrost)'s
 readme has the rest of the command.
 
@@ -500,7 +500,7 @@ the request over the tailnet to the machine that opened it. only `tag:fleet` may
 open bridges.
 
 `--tailscale` keeps a bridge to the tailnet. its address is under
-`tail.preview.r3dlust.com`, which resolves to oracle-1's tailnet address, so
+`tailnet.bifrost.r3dlust.com`, which resolves to oracle-1's tailnet address, so
 there's nothing to reach from anywhere else.
 
 `modules/common/bifrost.nix` puts the command on every machine, and

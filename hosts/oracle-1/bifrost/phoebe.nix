@@ -8,7 +8,7 @@
     # through the proxy, the certificate and the keeper's own upstreamer
     {
       kind = "http";
-      target = "https://bifrost.preview.r3dlust.com";
+      target = "https://bifrost.r3dlust.com";
     }
   ];
 }
