@@ -68,6 +68,7 @@ let
       name = "nix";
       auto-format = true;
       formatter.command = "nixfmt";
+      language-servers = mkIf config.isDev [ "nib" ];
       file-types = [
         "nix"
         { glob = "*.nix.*"; }
@@ -164,6 +165,11 @@ let
         inlayHints.propertyDeclarationTypes.enabled = true;
         inlayHints.variableTypes.enabled = true;
       };
+    };
+
+    nib = {
+      command = "nib";
+      args = [ "lsp" ];
     };
 
     rust-analyzer = {
