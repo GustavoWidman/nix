@@ -68,11 +68,11 @@
         "upstreamer": "upstreamer"
       },
       "locked": {
-        "lastModified": 1798342663,
-        "narHash": "sha256-92XQ/MVB/INLvAnBDPBlFFddaNraNYTwvfBGNWX9WKY=",
+        "lastModified": 1798359960,
+        "narHash": "sha256-HmLmeZUCQiFgTnmcmYbVzkcMKBd7/oEe873rFA/IXNY=",
         "owner": "GustavoWidman",
         "repo": "bifrost",
-        "rev": "6affee1bd20a605c44fa866117f4b769cc41f8c7",
+        "rev": "ea53dcd4d239dc9e9b5c246f1a37817184f78ac2",
         "type": "github"
       },
       "original": {
