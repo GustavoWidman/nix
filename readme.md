@@ -236,6 +236,7 @@ the repository is structured around modularity and avoiding spaghetti code.
 │   └── values.nix   # small shared values/helpers
 ├── .coeus/
 │   └── bootstrap.nix # what `coeus bootstrap` writes for a new machine
+├── rescue/          # the live system for a usb stick
 ├── keys.nix         # host keys and recipient groups, read from hosts/
 ├── secrets.nix      # agenix rules, derived from where each secret lives
 └── tests/           # vm tests, as checks.<system>
@@ -338,6 +339,27 @@ again picks up where it left off. on a mac, finish with `coeus doctor --fix`
 the first switch also closes [ssh](#ssh) to everything outside the tailnet, the
 address you gave `--to` included. bootstrap goes on over the tailnet from there,
 but a new machine that never joins it is left with its own console.
+
+## rescue stick
+
+`rescue/` is a live nixos for a usb stick, for the days when a machine has to be
+taken apart from the outside. it is made for machines without a screen: it
+starts by itself, takes ssh from my keys as `root@rescue.local`, and copies
+itself to memory, so the stick can come out once it's up. it doesn't mount,
+activate or swap onto anything it finds on the disks. that part is on whoever
+logs in.
+
+if nobody logs in within 20 minutes, it restarts, which hands a machine that was
+told to start from the stick once back to its own system. better than walking
+over with a monitor to find out it never got an address.
+
+```bash
+nix build .#rescue-iso      # on x86_64-linux, or take a run's artifact:
+gh run download --name rescue-iso
+```
+
+`.github/workflows/rescue-iso.yml` builds the image and starts it in virtual
+machines before anyone trusts it with a real one.
 
 ## dns
 
