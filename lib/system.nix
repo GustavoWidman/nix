@@ -12,6 +12,7 @@ let
   # a machine that runs another input's service imports that module itself
   fleetInputs = [
     "agenix"
+    "bifrost"
     "coeus"
     "determinate"
     "home-manager"
