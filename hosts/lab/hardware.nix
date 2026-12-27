@@ -18,7 +18,18 @@ in
     efi.canTouchEfiVariables = true;
   };
 
+  # no screen is attached: a start that fails, or a system that hangs, has to restart by itself
+  boot.kernelParams = [
+    "boot.panic_on_fail"
+    "panic=30"
+  ];
+  systemd.settings.Manager.RuntimeWatchdogSec = "30s";
+
+  hardware.cpu.amd.updateMicrocode = true;
+
   boot.initrd.availableKernelModules = [
+    "nvme"
+    "usbhid"
     "ata_piix"
     "uhci_hcd"
     "virtio_pci"
