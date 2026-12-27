@@ -168,6 +168,19 @@ in
           }
           {
             scopes = [ "write" ];
+            pins = [ "nib-*" ];
+            boundClaims = {
+              repository = [ "GustavoWidman/nib-autobuild" ];
+              event_name = [
+                "schedule"
+                "workflow_dispatch"
+              ];
+              ref = [ "refs/heads/main" ];
+              workflow_ref = [ "GustavoWidman/nib-autobuild/.github/workflows/build.yml@refs/heads/main" ];
+            };
+          }
+          {
+            scopes = [ "write" ];
             boundClaims = {
               repository = [ "c0h1b4/oxi" ];
               event_name = [ "push" ];
