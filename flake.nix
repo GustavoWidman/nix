@@ -150,7 +150,12 @@
   };
 
   outputs =
-    inputs@{ nixpkgs, nix-darwin, ... }:
+    inputs@{
+      self,
+      nixpkgs,
+      nix-darwin,
+      ...
+    }:
     let
       inherit (nixpkgs.lib)
         const
@@ -173,9 +178,28 @@
 
       coeus.clientConfig = lib.coeusClientConfig;
 
+      # a live system for a usb stick, to repair or rearrange a machine over ssh
+      packages.x86_64-linux.rescue-iso =
+        (nixpkgs.lib.nixosSystem {
+          modules = [
+            ./rescue
+            { nixpkgs.hostPlatform = "x86_64-linux"; }
+          ];
+        }).config.system.build.isoImage;
+
       # vm tests of this repository's modules
-      checks = nixpkgs.lib.genAttrs [ "x86_64-linux" "aarch64-linux" ] (system: {
-        tailscale-certificate = nixpkgs.legacyPackages.${system}.testers.runNixOSTest ./tests/tailscale-certificate.nix;
-      });
+      checks =
+        nixpkgs.lib.recursiveUpdate
+          (nixpkgs.lib.genAttrs [ "x86_64-linux" "aarch64-linux" ] (system: {
+            tailscale-certificate =
+              nixpkgs.legacyPackages.${system}.testers.runNixOSTest
+                ./tests/tailscale-certificate.nix;
+          }))
+          {
+            x86_64-linux.rescue-iso = import ./tests/rescue-iso.nix {
+              pkgs = nixpkgs.legacyPackages.x86_64-linux;
+              iso = self.packages.x86_64-linux.rescue-iso;
+            };
+          };
     };
 }
