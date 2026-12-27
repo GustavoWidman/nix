@@ -13,6 +13,7 @@ let
   # the projects whose release.yml, on a push to main, publishes their package
   # here and moves the `<project>-<system>` pins to it
   publishers = [
+    "bifrost"
     "caissa"
     "coeus"
     "epitaph-os"
