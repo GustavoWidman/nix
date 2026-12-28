@@ -157,5 +157,10 @@ in
 
   # kache restores artifacts into target directories with reflinks and
   # hardlinks, which only work within one volume.
-  services.kache.settings.cache.local_store = "${mountPoint}/.kache";
+  services.kache.settings.cache = {
+    local_store = "${mountPoint}/.kache";
+    # nearly every hit is on a result of the last few hours, so a smaller store than usual finds
+    # almost as much, and this disk runs close to full
+    local_max_size = lib.mkForce "30G";
+  };
 }
