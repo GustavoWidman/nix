@@ -392,7 +392,7 @@ never from another machine's configuration:
   (`tailscale ip -4`), which the others reach it at, and a desktop is never
   expected to be on. a machine without an `address` runs no phoebe until it
   gets one. `phoebe.minDiskFree` is the share of its disks that has to stay
-  free (a tenth unless set, lab and altar live closer to full than that) and
+  free (a tenth unless set, altar lives closer to full than that) and
   `phoebe.mute` names the alerts it never fires.
 - **services** come from `hosts/<host>/<service>/phoebe.nix`, a plain
   attribute set next to the service's module. the directory names the
