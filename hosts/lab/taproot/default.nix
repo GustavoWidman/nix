@@ -91,6 +91,11 @@ in
     "${lib.getExe config.services.tailscale.package} wait"
   ];
 
+  # taproot reads its settings files only at start, and their paths under
+  # /run/agenix stay the same when their contents change, so the encrypted file
+  # is what restarts it.
+  systemd.services.taproot.restartTriggers = [ config.secrets.taproot-settings.file ];
+
   # taproot reads the certificate only at start, so a renewal restarts it.
   tailscale.certificate = {
     enable = true;
