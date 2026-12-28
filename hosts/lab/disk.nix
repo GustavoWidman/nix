@@ -33,23 +33,4 @@ in
       "inode64"
     ];
   };
-
-  # the disk answers about a hundred requests a second, and rustfs takes it for faulty once
-  # rust builds keep it waiting. bfq is the only scheduler that shares a disk by IOWeight
-  systemd.services.encrypted-disk-scheduler = {
-    description = "Share the encrypted disk by weight";
-    wantedBy = [ "multi-user.target" ];
-    after = [ "mnt-encrypted.mount" ];
-    serviceConfig = {
-      Type = "oneshot";
-      RemainAfterExit = true;
-    };
-    script = ''
-      disk=$(basename "$(readlink -f ${encrypted})")
-      echo bfq > "/sys/block/$disk/queue/scheduler"
-    '';
-  };
-
-  # builds, kache and tests run in user sessions, services in system.slice at the default 100
-  systemd.slices.user.sliceConfig.IOWeight = 10;
 }
