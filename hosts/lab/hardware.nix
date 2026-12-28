@@ -1,15 +1,12 @@
 {
   config,
   lib,
-  modulesPath,
   ...
 }:
 let
   inherit (lib) enabled;
 in
 {
-  imports = [ (modulesPath + "/profiles/qemu-guest.nix") ];
-
   boot.loader = {
     systemd-boot = enabled {
       editor = false;
@@ -32,10 +29,6 @@ in
   boot.initrd.availableKernelModules = [
     "nvme"
     "usbhid"
-    "ata_piix"
-    "uhci_hcd"
-    "virtio_pci"
-    "virtio_scsi"
     "xhci_pci"
     "usb_storage"
     "sd_mod"
