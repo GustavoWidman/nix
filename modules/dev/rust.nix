@@ -49,6 +49,11 @@ in
 
       # the size limit counts bytes, so results of a few hundred bytes would pile up under it
       gc_max_age_hours = 7 * 24;
+
+      # incremental state goes with the build units it belongs to, and a large crate keeps 2 GB
+      # of it per variant, in the target directory of every worktree. a unit that is needed
+      # again comes back from the store or is compiled
+      auto_clean_unused_units_days = 3;
     };
   };
 
