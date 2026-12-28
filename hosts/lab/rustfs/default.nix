@@ -1,11 +1,10 @@
 {
   config,
   lib,
-  pkgs,
   ...
 }:
 let
-  dataDir = "/mnt/encrypted/rustfs";
+  dataDir = "/var/lib/rustfs";
   apiPort = 9000;
 in
 {
@@ -39,20 +38,8 @@ in
   systemd.tmpfiles.settings."10-rustfs".${dataDir}.d.mode = "0700";
 
   systemd.services.rustfs = {
-    after = [
-      "mnt-encrypted.mount"
-      "tailscaled.service"
-    ];
-    requires = [
-      "mnt-encrypted.mount"
-      "tailscaled.service"
-    ];
-    preStart = lib.mkBefore ''
-      if ! ${pkgs.util-linux}/bin/mountpoint --quiet /mnt/encrypted; then
-        echo "/mnt/encrypted is not mounted" >&2
-        exit 1
-      fi
-    '';
+    after = [ "tailscaled.service" ];
+    requires = [ "tailscaled.service" ];
     serviceConfig = {
       EnvironmentFile = lib.mkForce [
         config.secrets.rustfs-environment.path
