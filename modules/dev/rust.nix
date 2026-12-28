@@ -38,7 +38,9 @@ in
       daemon_idle_timeout_secs = 600;
 
       # linked programs and test binaries would fill most of the store and are rarely restored:
-      # an edit anywhere below them changes their key
+      # an edit anywhere below them changes their key. the same goes for a library under edit, but
+      # kache spots those by itself: it keeps their incremental state in the target directory and
+      # stores no version of them. that only works while cargo's incremental builds are left on
       cache_executables = false;
 
       # a restore takes about this long, so it saves nothing on a quicker compile. each stored
@@ -59,7 +61,6 @@ in
 
   environment.variables = {
     RUSTC_WRAPPER = kacheExe;
-    CARGO_INCREMENTAL = "0";
   }
   // lib.optionalAttrs config.isDarwin {
     DYLD_FALLBACK_LIBRARY_PATH = "${rustToolchain}/lib";
@@ -71,7 +72,6 @@ in
       {
         home.sessionVariables = {
           RUSTC_WRAPPER = kacheExe;
-          CARGO_INCREMENTAL = "0";
         }
         // lib.optionalAttrs osConfig.isDarwin {
           DYLD_FALLBACK_LIBRARY_PATH = "${rustToolchain}/lib";
@@ -84,7 +84,6 @@ in
 
             [build]
             rustc-wrapper="${kacheExe}"
-            incremental = false
           '';
           force = true;
         };
