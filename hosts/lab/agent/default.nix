@@ -2,7 +2,6 @@
 let
   uid = toString config.users.users.agent.uid;
   gid = toString config.users.groups.agent.gid;
-  dataDir = "/mnt/encrypted/agent/cua";
 in
 {
   users.users.agent = {
@@ -29,10 +28,6 @@ in
 
   systemd.tmpfiles.rules = [
     "d /home/agent/workspace 0755 ${uid} ${gid} -"
-    "d /mnt/encrypted/agent 0755 ${uid} ${gid} -"
-    "d ${dataDir} 0700 ${uid} ${gid} -"
-    "d ${dataDir}/home 0700 ${uid} ${gid} -"
-    "d ${dataDir}/uv-cache 0700 ${uid} ${gid} -"
     "f /home/agent/.ssh/known_hosts 0600 ${uid} ${gid} -"
     "d /home/agent/.ssh/control 0755 ${uid} ${gid} -"
   ];
