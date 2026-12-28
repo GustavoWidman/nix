@@ -1,7 +1,7 @@
 { pkgs, ... }:
 
 {
-  # Cezanne passthrough needs the green_sardine firmware in the guest.
+  # the cpu's Cezanne graphics need the green_sardine firmware
   hardware.firmware = [ pkgs.linux-firmware ];
   hardware.graphics.enable = true;
 
