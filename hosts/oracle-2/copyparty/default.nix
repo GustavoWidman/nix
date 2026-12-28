@@ -125,21 +125,8 @@ in
         };
       };
 
-      "/nextcloud" = {
-        path = "/mnt/lab/oracle-1";
-        access = {
-          A = "admin";
-        };
-        flags = {
-          e2d = true;
-          e2t = true;
-          fk = 8;
-          scan = 3600;
-        };
-      };
-
       "/lab" = {
-        path = "/mnt/lab/files";
+        path = "/mnt/lab/videos";
         access = {
           A = "admin";
         };
