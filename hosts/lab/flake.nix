@@ -6,12 +6,6 @@
     architecture = "x86_64-linux";
     admin = true;
     address = "100.122.90.22";
-    # its disk runs close to full, so phoebe pages under 15 GB free instead
-    # of 50, and says nothing of a disk that would fill up within the day
-    phoebe = {
-      minDiskFree = 0.03;
-      mute = [ "DiskFillingFast" ];
-    };
   };
 
   module =
