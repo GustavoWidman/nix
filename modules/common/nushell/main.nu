@@ -137,7 +137,7 @@ mut path = [
 	$"($env.BUN_INSTALL)/bin",
 	$"($env.TRUE_HOME)/.local/bin",
 	$"($env.TRUE_HOME)/.cargo/bin"
-	$"($env.TRUE_HOME)/go/bin",
+	$"($env.TRUE_HOME)/.go/bin",
 	"/usr/sbin",
 	"/sbin",
 	"/usr/local/bin",
