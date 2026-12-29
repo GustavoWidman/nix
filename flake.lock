@@ -2040,11 +2040,11 @@
         "nixpkgs": "nixpkgs_17"
       },
       "locked": {
-        "lastModified": 1798319538,
-        "narHash": "sha256-vGjmo10rU/Rnj7l8q1a77WvA3CteiRsq6ckWgL4gBMY=",
+        "lastModified": 1798511440,
+        "narHash": "sha256-WYqvv64Rpofxm2XrL7mhqZKBnySQEalLh5ZuYjb19Ek=",
         "owner": "GustavoWidman",
         "repo": "mnemosyne",
-        "rev": "fe95caf1b5a76aa9cb92de10e412b114a221f28c",
+        "rev": "7f742499abdd403419d31b0e8d7d85da2b39cab1",
         "type": "github"
       },
       "original": {
