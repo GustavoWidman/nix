@@ -424,6 +424,12 @@ days of logs. the tailnet policy has to let every machine reach every node on
 and vector), and the nodes reach each other on 9090, 9093, 9094 (tcp and udp)
 and 9115.
 
+`phoebe status`, `alerts`, `digest`, `logs` and `units` read all of it from a
+shell on any machine, as long as that machine reaches the nodes on 9090, 9093
+and 3100. `modules/dev/phoebe.nix` links the skill that teaches agents to use
+them into `~/.claude/skills` and `~/.agents/skills` on the machines agents run
+on.
+
 every node also serves the app, `phoebe.r3dlust.com`: every machine and
 service with its metrics, logs and alerts, installable on a phone's home
 screen. like the coeus dashboard, it's public through a cloudflare tunnel every
