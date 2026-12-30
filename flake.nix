@@ -107,7 +107,7 @@
     };
 
     # a release tag with taproot's own nixpkgs, which 265866.cachix.org builds
-    taproot.url = "github:265866/taproot/taproot-v0.13.0";
+    taproot.url = "github:265866/taproot/taproot-v0.16.0";
     kache.url = "github:kunobi-ninja/kache";
 
     # nib-autobuild moves `cached` only once nib's builds for macs and x86_64-linux
