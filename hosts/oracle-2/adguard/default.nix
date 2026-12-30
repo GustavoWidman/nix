@@ -26,6 +26,12 @@ in
     tlsSkipVerify = true;
   };
 
+  # port 853 is open to the internet, and adguard logs an error for every scanner
+  # that speaks no tls it knows or hangs up halfway
+  services.phoebe.logs.ignore."adguardhome.service" = [
+    "dnsproxy: (reading msg|closing conn) proto=tcp err="
+  ];
+
   services.adguardhome = enabled {
     settings = {
       http = {
