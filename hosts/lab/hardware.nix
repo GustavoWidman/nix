@@ -61,5 +61,10 @@ in
     "vm.swappiness" = 180;
     # nothing is gained from reading the neighbours of a page in memory
     "vm.page-cluster" = 0;
+    # the ssd writes about 100 MB/s once its fast cells are full, and an fsync waits behind the
+    # data queued before it. by default builds queue gigabytes, and rustfs takes a write that
+    # lasts 30 seconds for a faulty disk
+    "vm.dirty_bytes" = 256 * 1024 * 1024;
+    "vm.dirty_background_bytes" = 128 * 1024 * 1024;
   };
 }
