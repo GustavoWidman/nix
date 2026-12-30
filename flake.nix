@@ -121,8 +121,17 @@
     # a release of any of these moves its `stable` once every system's build is in
     # cache.r3dlust.com, so no machine compiles them. those builds are made with the
     # nixpkgs each one locks, so none of them follows ours
-    bifrost.url = "github:GustavoWidman/bifrost/stable";
-    caissa.url = "github:GustavoWidman/caissa/stable";
+    bifrost = {
+      url = "github:GustavoWidman/bifrost/stable";
+      # the proxy its keeper runs. nothing else of bifrost is made with it, so its
+      # builds stay the cached ones
+      inputs.upstreamer.follows = "upstreamer";
+    };
+    caissa = {
+      url = "github:GustavoWidman/caissa/stable";
+      # only its vm test takes it, which no machine runs
+      inputs.upstreamer.follows = "upstreamer";
+    };
     coeus.url = "github:GustavoWidman/coeus/stable";
     heimdall.url = "github:GustavoWidman/heimdall/stable";
     mnemosyne.url = "github:GustavoWidman/mnemosyne/stable";
