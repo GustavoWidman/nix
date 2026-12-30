@@ -465,6 +465,9 @@ leave to me, and how far it goes when something is critical and i'm asleep, is
 in the task's prompt, in t3 code's settings. turning the task off there stops it
 at once, without a deploy.
 
+phoebe watches t3 code itself too, as altar's `t3code`. while it's down no thread
+starts for anything, and the push to my devices is all there is.
+
 `modules/server/phoebe/responder-url.age` holds the task's webhook url, which is
 all anyone needs to start it. t3 shows it once, when the task is made, so a new
 task means a new secret:
