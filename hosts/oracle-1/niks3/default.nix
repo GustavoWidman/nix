@@ -26,6 +26,30 @@ let
     "upstreamer"
     "upstreamer-site"
   ];
+
+  readMethods = [
+    "GET"
+    "HEAD"
+  ];
+
+  reads = {
+    to = "http://${config.services.niks3.httpAddr}";
+    timeouts = {
+      dial = "5s";
+      responseHeader = "15s";
+      idle = "2m";
+    };
+  };
+
+  # reads of the paths that match, for a step that stores the answers. nix never
+  # sends a query, so one with a query is left to the steps after it: phoebe
+  # adds one to see niks3 and the storage rather than what is stored
+  cacheable = pathRegex: {
+    method = readMethods;
+    inherit pathRegex;
+    value = "{query}";
+    "in" = [ "" ];
+  };
 in
 {
   imports = [ niks3.nixosModules.default ];
@@ -192,6 +216,16 @@ in
     };
   };
 
+  # what was read before is answered from this machine's disk, also while lab's
+  # stalls. niks3 sends no Cache-Control, so each step says how long an answer
+  # is good for, and only a 200 is stored: a path is often asked for just before
+  # it is uploaded. the bucket holds 17 GB; when the size is reached, the oldest
+  # answers go. a nar may take a 16th of it, 1.5 GiB, and a larger one is passed on
+  services.upstreamer.settings.cache = {
+    path = "/var/cache/upstreamer";
+    size = "24GiB";
+  };
+
   services.upstreamer.virtualHosts = {
     # Preserve the signed Host, path, and query; never strip the bucket prefix.
     ${s3Url}.routes = [
@@ -222,23 +256,40 @@ in
     # so they get a short one. /api/ is uploads and admin, which may check a
     # whole closure before answering.
     ${url}.routes = [
+      # a nar is named after the hash of its contents, so what is stored under
+      # a name is right for as long as it stays
+      {
+        name = "nars";
+        when = cacheable "^/nar/[^/]+$";
+        proxy = reads // {
+          cache = {
+            ttl."200" = "720h";
+            statusHeader = true;
+          };
+        };
+      }
+      # a narinfo names a nar that niks3 collects with it, so it goes 6 hours
+      # at most without niks3 being asked again, or 25 while niks3 fails. nix
+      # takes a nar that is gone for a path the cache lacks, and builds it
+      {
+        name = "narinfos";
+        when = cacheable "^/([0-9a-z]{32}\\.narinfo|nix-cache-info)$";
+        proxy = reads // {
+          cache = {
+            ttl."200" = "1h";
+            staleWhileRevalidate = "5h";
+            staleIfError = "24h";
+            statusHeader = true;
+          };
+        };
+      }
       {
         name = "reads";
         when = {
-          method = [
-            "GET"
-            "HEAD"
-          ];
+          method = readMethods;
           none = [ { path = "/api/*"; } ];
         };
-        proxy = {
-          to = "http://${config.services.niks3.httpAddr}";
-          timeouts = {
-            dial = "5s";
-            responseHeader = "15s";
-            idle = "2m";
-          };
-        };
+        proxy = reads;
       }
       {
         proxy = {
