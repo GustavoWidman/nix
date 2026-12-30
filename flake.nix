@@ -107,7 +107,7 @@
     };
 
     # a release tag with taproot's own nixpkgs, which 265866.cachix.org builds
-    taproot.url = "github:265866/taproot/taproot-v0.13.0";
+    taproot.url = "github:265866/taproot/taproot-v0.16.0";
     kache.url = "github:kunobi-ninja/kache";
 
     # nib-autobuild moves `cached` only once nib's builds for macs and x86_64-linux
@@ -144,7 +144,7 @@
     # oracle-1 runs nixpkgs' niks3, which cache.nixos.org builds; this input
     # supplies only its module, so it stays on the release nixpkgs ships
     niks3 = {
-      url = "github:Mic92/niks3/v1.19.0";
+      url = "github:Mic92/niks3/v1.20.0";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };

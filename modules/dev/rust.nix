@@ -59,7 +59,6 @@ in
 
   environment.systemPackages = [
     rustToolchain
-    pkgs.cargo-sweep
     pkgs.cargo-info
     pkgs.sqlx-cli
   ];
