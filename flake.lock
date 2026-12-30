@@ -856,11 +856,11 @@
         "rust-overlay": "rust-overlay"
       },
       "locked": {
-        "lastModified": 1798590336,
-        "narHash": "sha256-aq8ZQ3HHFJ98pq9Sd4zUkw/ENJWAqnHjO7neGl4W93w=",
+        "lastModified": 1798669085,
+        "narHash": "sha256-E6O742SPMblcp/yFZKv/2ZkGjahHOu1h+suRndVAxww=",
         "owner": "GustavoWidman",
         "repo": "epitaph-os",
-        "rev": "58f71b8ce3bdbbd4c80052bee5e0cbce56dd3d4b",
+        "rev": "61054644366362a9ff2172297ffa85fa66dfe4ba",
         "type": "github"
       },
       "original": {
