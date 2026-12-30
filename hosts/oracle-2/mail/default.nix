@@ -136,6 +136,26 @@ in
     '';
   };
 
+  # rspamd asks spamhaus, surbl, uribl and dnswl about every mail. they refuse
+  # the public resolvers behind this machine's own, so it asks them itself
+  # through a recursive resolver that nothing else uses
+  services.unbound = enabled {
+    resolveLocalQueries = false;
+    settings.server = {
+      interface = [ "127.0.0.1" ];
+      port = 5335;
+    };
+  };
+  services.rspamd.locals."options.inc".text = ''
+    dns {
+      nameserver = ["127.0.0.1:5335"];
+    }
+  '';
+  systemd.services.rspamd = {
+    wants = [ "unbound.service" ];
+    after = [ "unbound.service" ];
+  };
+
   # Oxi uses the existing mail accounts; no shared application password or
   # additional agenix secret is needed. Keep the old Roundcube volumes intact.
   services.oxi = enabled {
