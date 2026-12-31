@@ -70,11 +70,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798628312,
-        "narHash": "sha256-qgQ16IEH9JK2wUqFphCPiyJaR1xtEaBNRBozTuFOljg=",
+        "lastModified": 1798683256,
+        "narHash": "sha256-djGFKqczrsipjLTOBqJ+S9L6eK4TBvjQFcXU8rMVVIo=",
         "owner": "GustavoWidman",
         "repo": "bifrost",
-        "rev": "7b07dc5ec4c5a583f2a0d1dfb6f74f614513aaad",
+        "rev": "5e8fa641ab326277e3f41a9bd36dfac899f388e1",
         "type": "github"
       },
       "original": {
