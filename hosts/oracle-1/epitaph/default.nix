@@ -9,15 +9,10 @@
 
   # this machine boots epitaph, with nixos beside it in the boot menu. each
   # switch gives epitaph one try: a boot that isn't confirmed within five
-  # minutes ends in a reset, and the machine starts nixos from then on.
+  # minutes ends in a reset, and the machine starts nixos from then on. once
+  # confirmed, epitaph also starts again after a crash or a power cut, and only
+  # the fourth in a row leads to nixos.
   boot.epitaph.enable = true;
-
-  # what a confirmed epitaph does after a bad end: a crash, a hang, or a power
-  # cut, which looks the same to it.
-  #   0: any bad end leads to nixos, which stays until the next switch.
-  #   3, the default: epitaph starts again, and the fourth bad end in a row
-  #      leads to nixos.
-  boot.epitaph.restarts = 0;
 
   # a deploy that brings another kernel starts it five seconds after the switch,
   # while the services run. programs and their connections see a pause.
