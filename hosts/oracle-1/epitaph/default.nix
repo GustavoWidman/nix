@@ -19,6 +19,10 @@
   #      leads to nixos.
   boot.epitaph.restarts = 0;
 
+  # a deploy that brings another kernel starts it five seconds after the switch,
+  # while the services run. programs and their connections see a pause.
+  boot.epitaph.nextKernelOnSwitch = true;
+
   # good means reachable: the default asks for the network and sshd, this adds
   # the tailnet and the daemon that deploys the next generation. they decide
   # only about a new boot: neither being down later is a reason to restart
