@@ -521,9 +521,10 @@ goes back into an empty server with `mnem init` and `mnem import <copy>`.
 ## bifrost
 
 `bifrost open 3000` on any machine makes its port 3000 public at
-`https://<name>.bifrost.r3dlust.com`, for two days at most. it's how agents show
-me what they built, and [bifrost](https://github.com/GustavoWidman/bifrost)'s
-readme has the rest of the command.
+`https://<name>.bifrost.r3dlust.com` for two days. `--for ever` keeps it there
+until somebody closes it. it's how agents show me what they built, and
+[bifrost](https://github.com/GustavoWidman/bifrost)'s readme has the rest of the
+command.
 
 oracle-1 keeps the bridges (`hosts/oracle-1/bifrost/`). its upstreamer holds the
 wildcard certificates and hands every name under them to bifrost, which carries

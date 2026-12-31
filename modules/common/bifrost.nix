@@ -1,5 +1,6 @@
-# `bifrost open PORT` makes a port of this machine public for two days at most,
-# under bifrost.r3dlust.com. hosts/oracle-1/bifrost holds the bridges
+# `bifrost open` makes a port or a folder of this machine public under
+# bifrost.r3dlust.com, for two days unless told otherwise. hosts/oracle-1/bifrost
+# holds the bridges
 { lib, ... }:
 {
   programs.bifrost = {
