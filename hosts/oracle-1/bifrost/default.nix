@@ -17,6 +17,8 @@ in
     inherit zone tailnetZone;
     inherit (config.metadata) address;
     allow = [ "tag:fleet" ];
+    # a bridge still gets two days unless somebody asks for `--for ever`
+    maxLease = "ever";
   };
 
   # not behind cloudflare, whose free certificate stops one level short of these
