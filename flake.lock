@@ -881,16 +881,16 @@
         "rust-overlay": "rust-overlay_3"
       },
       "locked": {
-        "lastModified": 1798590336,
-        "narHash": "sha256-aq8ZQ3HHFJ98pq9Sd4zUkw/ENJWAqnHjO7neGl4W93w=",
+        "lastModified": 1798772181,
+        "narHash": "sha256-GUpUWVb8K80gNIjiWvAetxswoo3f5WK8YexcOZiITHo=",
         "owner": "GustavoWidman",
         "repo": "epitaph-os",
-        "rev": "58f71b8ce3bdbbd4c80052bee5e0cbce56dd3d4b",
+        "rev": "6ee42a9c5ff3058c04b0e6fdbb15a090ac31df90",
         "type": "github"
       },
       "original": {
         "owner": "GustavoWidman",
-        "ref": "v0.286.0",
+        "ref": "v0.294.0",
         "repo": "epitaph-os",
         "type": "github"
       }
@@ -3687,11 +3687,11 @@
         "nixpkgs-bench": "nixpkgs-bench"
       },
       "locked": {
-        "lastModified": 1798616547,
-        "narHash": "sha256-A6cYMtNE9EHEsqvmYybw2Askk//OPlTIgTJe4iCsvJs=",
+        "lastModified": 1798798078,
+        "narHash": "sha256-4yDnO+z5uEnFpTpzrOfB8uGVgfsrIR8Zgvm13wlGwPk=",
         "owner": "GustavoWidman",
         "repo": "upstreamer",
-        "rev": "2d0a8e0a7b078dc7bcc9688f735fc0263d3678e5",
+        "rev": "52b369f4af85bec849604c877e255fc10a4c9b5a",
         "type": "github"
       },
       "original": {
