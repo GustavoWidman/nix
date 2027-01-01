@@ -5,26 +5,21 @@
   ...
 }:
 {
+  # the machine runs epitaph. each generation in the boot menu has one try: if
+  # its first boot isn't confirmed within five minutes, the machine resets and
+  # starts the generation before it.
   imports = [ epitaph.nixosModules.default ];
 
-  # this machine boots epitaph, with nixos beside it in the boot menu. each
-  # switch gives epitaph one try: a boot that isn't confirmed within five
-  # minutes ends in a reset, and the machine starts nixos from then on. once
-  # confirmed, epitaph also starts again after a crash or a power cut, and only
-  # the fourth in a row leads to nixos.
-  boot.epitaph.enable = true;
-
-  # a deploy that brings another kernel starts it five seconds after the switch,
+  # a deploy that brings another kernel starts it a few seconds after the switch,
   # while the services run. programs and their connections see a pause.
   boot.epitaph.nextKernelOnSwitch = true;
 
   # good means reachable: the default asks for the network and sshd, this adds
   # the tailnet and the daemon that deploys the next generation. they decide
-  # only about a new boot: neither being down later is a reason to restart
+  # only about a new boot or kernel: neither being down later is a reason to
+  # restart.
   boot.epitaph.confirm = lib.mkAfter ''
-    if [ -z "''${EPITAPH_CONFIRMED:-}" ]; then
-      ${lib.getExe config.services.tailscale.package} status --peers=false > /dev/null
-      systemctl is-active --quiet coeusd.service
-    fi
+    ${lib.getExe config.services.tailscale.package} status --peers=false > /dev/null
+    systemctl is-active --quiet coeusd.service
   '';
 }
