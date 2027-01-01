@@ -13,6 +13,7 @@ in
   boot.loader = {
     systemd-boot = enabled {
       editor = false;
+      configurationLimit = 3;
     };
 
     efi.canTouchEfiVariables = true;
