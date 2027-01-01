@@ -2,15 +2,24 @@
   config,
   lib,
   modulesPath,
+  surtr,
   ...
 }:
 let
   inherit (lib) enabled;
 in
 {
-  imports = [ (modulesPath + "/profiles/qemu-guest.nix") ];
+  imports = [
+    (modulesPath + "/profiles/qemu-guest.nix")
+    surtr.nixosModules.default
+  ];
 
   boot.loader = {
+    # nobody sees the menu of a server. a key that's held down brings it up, and
+    # so does `systemctl reboot --boot-loader-menu=30` for one boot
+    timeout = 0;
+
+    surtr = enabled;
     systemd-boot = enabled {
       editor = false;
       configurationLimit = 3;
