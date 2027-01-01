@@ -3214,11 +3214,11 @@
         "nixpkgs": "nixpkgs_28"
       },
       "locked": {
-        "lastModified": 1798358661,
-        "narHash": "sha256-9am9HKCQBjBRHm7SpXe3ZUJfTrMUKL8Ya8UEZ4u6V1A=",
+        "lastModified": 1798838402,
+        "narHash": "sha256-F60KuZxUay2fw162Fw9YDXU9KujfuQVrIKCYM5PPRJQ=",
         "owner": "GustavoWidman",
         "repo": "surtr",
-        "rev": "f2a1528ac00e941682137d172e94e4675d69bd45",
+        "rev": "cdac9adee0f954141a085c51f474d467c4f7b879",
         "type": "github"
       },
       "original": {
