@@ -35,6 +35,7 @@ triggers = [
   "surtr",
   "taproot",
   "upstreamer",
+  "upstreamer-site",
   "zed",
 ]
 

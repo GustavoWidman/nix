@@ -543,8 +543,8 @@ there's nothing to reach from anywhere else.
 
 this repository pulls in a bunch of project and tool flakes directly from
 github, including `coeus`, `norn`, `phoebe`, `mnemosyne`, `heimdall`, `rocky-bot`,
-`portfolio`, `oxi`, `niks3`, `kache`, `taproot`, `copyparty`, `upstreamer`, and a custom
-autobuild of `zed`. each one's module is imported only
+`portfolio`, `oxi`, `niks3`, `kache`, `taproot`, `copyparty`, `upstreamer`,
+`upstreamer-site`, and a custom autobuild of `zed`. each one's module is imported only
 by the machine that runs it; `lib/system.nix` lists the few every machine gets,
 and `modules/server/upstreamer.nix` gives every server upstreamer, the reverse
 proxy in front of all their sites.
