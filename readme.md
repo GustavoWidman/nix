@@ -518,6 +518,20 @@ altar copies every memory to `/var/lib/mnemosyne-backup/copies/` once an hour
 phoebe pages when the last copy that worked is more than six hours old. a copy
 goes back into an empty server with `mnem init` and `mnem import <copy>`.
 
+## idunn
+
+apps sideloaded with a free apple id stop opening after seven days.
+[idunn](https://github.com/GustavoWidman/idunn) gives the ones on my phone their
+seven days back every night, from lab (`hosts/lab/idunn/`), over the tailnet, so
+it works from any wi-fi the phone is on. the dashboard is
+`https://lab.tail4a3ea.ts.net:45736`, and it's also where apple's password and
+code go when apple wants them again, about once a year. the phone gets a
+notification then, or when something has been failing.
+
+the pairing that makes the phone trust lab is `pairing.age`. when the phone
+forgets it, pairing again from the dashboard takes its place on lab, and the file
+only matters to a lab that starts from nothing.
+
 ## bifrost
 
 `bifrost open 3000` on any machine makes its port 3000 public at
