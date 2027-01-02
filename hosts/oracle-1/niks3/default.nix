@@ -18,6 +18,7 @@ let
     "coeus"
     "epitaph-os"
     "heimdall"
+    "idunn"
     "mnemosyne"
     "norn"
     "phoebe"
