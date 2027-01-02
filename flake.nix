@@ -134,6 +134,7 @@
     };
     coeus.url = "github:GustavoWidman/coeus/stable";
     heimdall.url = "github:GustavoWidman/heimdall/stable";
+    idunn.url = "github:GustavoWidman/idunn/stable";
     mnemosyne.url = "github:GustavoWidman/mnemosyne/stable";
     norn.url = "github:GustavoWidman/norn/stable";
     phoebe.url = "github:GustavoWidman/phoebe/stable";

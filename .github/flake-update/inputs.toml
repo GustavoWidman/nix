@@ -24,6 +24,7 @@ triggers = [
   "coeus",
   "determinate",
   "heimdall",
+  "idunn",
   "mnemosyne",
   "nixpkgs",
   "norn",
